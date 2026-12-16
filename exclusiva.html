@@ -106,7 +106,7 @@ html{scroll-behavior:smooth}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.film{height:100svh}.cap{opacity:0!important;visibility:hidden!important}.cap:nth-of-type(3){opacity:1!important;visibility:visible!important}.ph2 .o{transition:none}}
 /* the opening */
 #in{display:none;position:fixed;inset:0;z-index:10;align-items:center;justify-content:center;background:var(--bg)}
-.in #in{display:flex}.in body{overflow:hidden}
+.in #in{display:flex}html.in{overflow:hidden;scrollbar-gutter:stable}html.in.go{overflow:auto}
 #gl{display:none;position:fixed;inset:0;width:100%;height:100%;z-index:11;pointer-events:none}.in #gl{display:block}
 .lock{position:relative;z-index:12;width:min(74vw,62svh,34rem)}.lock svg{display:block;overflow:visible}
 #im{width:48%;margin:0 auto 7%}#iw{width:100%;opacity:0}.lock{will-change:transform}
@@ -190,9 +190,9 @@ function House(cv){
  f*=dim;o=vec4(c*f,f);}`);
  const tex=[];let cur=0,want=0,t=0,ph='off',lit=[],dim=0,all=0,zoom=0;
  const load=u=>new Promise(r=>{const i=new Image;i.onload=()=>{const x=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,x);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,i);for(const [a,b] of [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,a,b);r(x)};i.src=u});
- const get=async i=>{tex[i]=await Promise.all([load(PHOTO[i].off),load(PHOTO[i].on)])},ready=get(0).then(()=>{setTimeout(()=>get(1).then(()=>get(2)),on?6500:300)});
+ const get=async i=>{tex[i]=await Promise.all([load(PHOTO[i].off),load(PHOTO[i].on)])},ready=get(0);let more=0;
  let mx=0,my=0,px=0,py=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
- const api={ready,show(i){if(i===want&&ph!=='off')return;if(!tex[i])return get(i).then(()=>api.show(i));want=i;if(ph==='off'||calm){cur=i;ph='on';t=0;if(calm){dim=all=1}}else{ph='out';t=0}},reset(){ph='off';t=0;dim=all=0;lit=[]},
+ const api={ready,rest(){if(!more){more=1;setTimeout(()=>get(1).then(()=>get(2)),400)}},show(i){if(i===want&&ph!=='off')return;if(!tex[i])return get(i).then(()=>api.show(i));want=i;if(ph==='off'||calm){cur=i;ph='on';t=0;if(calm){dim=all=1}}else{ph='out';t=0}},reset(){ph='off';t=0;dim=all=0;lit=[]},
  warm(){if(!tex[0])return;ph='on';t=9;api.step(.001);ph='off';t=0;zoom=0;gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT)},
  view(){const w=cv.clientWidth,H=cv.clientHeight,h=PHOTO[cur],tall=innerWidth<=820,z=1.035+(calm?0:.018*Math.cos(zoom*.16)),A=w/H,a=h.w/h.h;let sx=1,sy=1;if(A>a)sy=a/A;else sx=A/a;sx/=z;sy/=z;const fx=.5+(calm?0:px*.012),fy=cl(tall?.6:.5,sy/2,1-sy/2)+(calm?0:py*.01),b=cv.getBoundingClientRect();return{x:fx-sx/2,y:fy-sy/2,sx,sy,l:b.left,t:b.top,w,h:H,tall}},
  step(dt){if(!tex[cur]||ph==='off'){gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);return}
@@ -208,7 +208,8 @@ function House(cv){
   gl.drawArrays(gl.TRIANGLES,0,3)}};
  return api}
 
-/* ---------- one stream of gold: the land, the name, the house ---------- */
+/* ---------- one stream of gold: the land, the name, then 3618 Satellite from the slab up ----------
+   The house is measured off its own photo (916 by 672). Depth is given to each part, so it can turn, and it lands exactly on the photo. */
 function Stream(cv){
  const gl=cv.getContext('webgl2',{alpha:true,premultipliedAlpha:true,antialias:false,powerPreference:'high-performance'});if(!gl)throw 0;
  let sd=7;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647,n=innerWidth<821?34000:84000;
@@ -222,26 +223,31 @@ function Stream(cv){
  const mix=(L)=>{L.sort((a,b)=>a[0]-b[0]);const w=n*.05;for(let i=0;i<n;i++){const j=Math.min(n-1,i+(rnd()*w|0)),t=L[i];L[i]=L[j];L[j]=t}return L};mix(A);mix(B);
  const D1=new Float32Array(n*8);for(let i=0;i<n;i++)D1.set([A[i][0],A[i][1],B[i][0],B[i][1],rnd(),rnd(),rnd(),rnd()],i*8);
  const va=gl.createVertexArray();gl.bindVertexArray(va);const at=(b,l,z,st,o)=>{gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,z,gl.FLOAT,false,st*4,o*4)};
- const b1=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b1);gl.bufferData(gl.ARRAY_BUFFER,D1,gl.STATIC_DRAW);at(b1,0,2,8,0);at(b1,1,2,8,2);at(b1,2,4,8,4);const b2=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b2);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(n*2),gl.STATIC_DRAW);at(b2,3,2,2,0);gl.bindVertexArray(null);
- const pp=prog(gl,`layout(location=0)in vec2 a;layout(location=1)in vec2 b;layout(location=2)in vec4 s;layout(location=3)in vec2 h;
- uniform vec2 R,C;uniform float S,T,G,P,al,pr,tall;uniform vec4 V,Q;out vec4 c;
+ const b1=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b1);gl.bufferData(gl.ARRAY_BUFFER,D1,gl.STATIC_DRAW);at(b1,0,2,8,0);at(b1,1,2,8,2);at(b1,2,4,8,4);const b2=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b2);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(n*5),gl.STATIC_DRAW);at(b2,3,3,5,0);at(b2,4,2,5,3);gl.bindVertexArray(null);
+ const pp=prog(gl,`layout(location=0)in vec2 a;layout(location=1)in vec2 b;layout(location=2)in vec4 s;layout(location=3)in vec3 h;layout(location=4)in vec2 k;
+ uniform vec2 R,C,Hs;uniform float S,T,G,P,al,pr,tall,Bd,yaw,pit,zo,se;uniform vec4 V,Q;out vec4 c;
  float ease(float x){x=clamp(x,0.,1.);return x*x*x*(x*(x*6.-15.)+10.);}
  void main(){float asp=R.x/R.y,z=mix(.62,7.2,pow(a.y,1.55)),x=a.x*(z*asp*1.08+.5),w=T*.62;
   float y=.36*sin(x*.9+w+z*.55)+.2*sin(x*1.9-w*1.25+z*1.15)+.09*sin(x*3.7+w*1.7-z*1.9);
   vec2 l=vec2(x,-.98+y*.62)/z;l.y+=.2;vec2 pa=R*.5+l*R.y*.5;
   vec2 pb=C+b*S;
-  vec2 q=(h-V.xy)/V.zw,pc=vec2(Q.x+q.x*Q.z,R.y-(Q.y+q.y*Q.w));
-  float m=ease(G*1.6-(.46*abs(a.x)+.14*s.x)),u=ease(P*1.62-(.46*(1.12-b.x)/2.24+.16*s.x));
+  // the house: every point waits on the ground under its place, then goes up in building order
+  float H=60.-h.y,tp=350.,lg=k.y>.5?0.:.17,lv=(tp+34.)*smoothstep(0.,1.,clamp((Bd*1.2-lg),0.,1.))-4.,kk=9.,hh=clamp(.5+.5*(lv-H)/kk,0.,1.),rise=max(0.,mix(lv,H,hh)-kk*hh*(1.-hh)),v=hh*hh*(3.-2.*hh);vec3 o3=vec3(h.x,60.-rise,h.z);o3.z+=90.;
+  float cy=cos(yaw),sy=sin(yaw);o3=vec3(o3.x*cy+o3.z*sy,o3.y,-o3.x*sy+o3.z*cy);cy=cos(pit);sy=sin(pit);o3=vec3(o3.x,o3.y*cy+o3.z*sy,-o3.y*sy+o3.z*cy);o3.z-=90.;
+  float ps=1400./(1400.-o3.z);vec2 q=(vec2(509.+o3.x*ps,430.+o3.y*ps)/vec2(916.,672.)-V.xy)/V.zw,hq=(vec2(509.,345.)/vec2(916.,672.)-V.xy)/V.zw;
+  vec2 pc=vec2(Q.x+q.x*Q.z,R.y-(Q.y+q.y*Q.w)),hc=vec2(Q.x+hq.x*Q.z,R.y-(Q.y+hq.y*Q.w));pc=hc+(pc-hc)*zo+Hs;
+  float m=ease(G*1.6-(.46*abs(a.x)+.14*s.x)),u=ease(P*1.5-(.32*(b.y+1.)*.5+.18*s.x));
   vec2 p=mix(pa,pb,m),dl=pb-pa;float am=sin(3.14159*m);p+=vec2(-dl.y,dl.x)*am*.16*sign(a.x)+vec2(0.,R.y*.05)*am;
-  vec2 dk=pc-pb;float au=sin(3.14159*u);p=mix(p,pc,u);p+=vec2(-dk.y,dk.x)*au*.2*(.35-s.z*.9)+vec2(0.,R.y*.045)*au;
-  float fl=(am+au);p+=fl*S*.13*vec2(sin(p.y/S*2.3+T*1.4+s.y*1.6),cos(p.x/S*2.1-T*1.2+s.z*1.6));
+  float au=sin(3.14159*u);p=mix(p,pc,u)+vec2((s.z-.5)*S*.9,0.)*au;
+  float fl=(am+au*.8);p+=fl*S*.12*vec2(sin(p.y/S*2.3+T*1.4+s.y*1.6),cos(p.x/S*2.1-T*1.2+s.z*1.6));
   // the light that travels over the land, then through the stream
-  float sw=exp(-pow(a.x-(T*.95-1.25),2.)/.22),crest=smoothstep(-.1,.6,y),far=smoothstep(7.2,2.,z);
-  float ba=(.3+1.5*sw+.55*crest)*mix(.45,1.,far)*smoothstep(0.,1.1,T-a.y*.25)*smoothstep(.62,1.,z);
+  float sw=exp(-pow(a.x-(T*1.15-1.2),2.)/.22),crest=smoothstep(-.1,.6,y),far=smoothstep(7.2,2.,z);
+  float ba=(.3+1.5*sw+.55*crest)*mix(.45,1.,far)*smoothstep(0.,1.,T-a.y*.25)*smoothstep(.62,1.,z);
   float e=tall>.5?1.-smoothstep(.62,.96,q.y):smoothstep(.04,.42,q.x)*(1.-smoothstep(.7,.95,q.y));
-  float br=mix(mix(ba,.62,m),e*1.15,u);br+=.75*am*(.35+.65*s.w)+.35*au*(.4+.6*s.w);
+  float edge=exp(-pow((H-lv)/22.,2.))*step(.001,Bd)*(1.-se),up=edge,hb=mix(mix(.5,.16,smoothstep(30.,190.,H-lv)),mix(mix(1.15,1.75,se),.9*(1.-se)+.65*(1.-smoothstep(0.,.6,se)),k.y),v)*mix(1.,e,se);
+  float br=mix(mix(ba,.62,m),hb,u);br+=.75*am*(.35+.65*s.w)+.3*au*(.4+.6*s.w)+.9*up*u*(.3+.7*s.w);
   float sz=mix(mix(S*.0125*clamp(2.3/z,.75,3.6),S*.0145,m),S*.0115,u);sz*=.75+.5*s.w;sz=max(sz,1.35*pr);
-  vec3 g=mix(vec3(.86,.38,.06),vec3(1.,.72,.24),.2+.8*s.y);g=mix(g,vec3(1.,.9,.6),clamp(sw*(1.-m)*.6+.3*fl*s.w,0.,1.));
+  vec3 g=mix(vec3(.86,.38,.06),vec3(1.,.72,.24),.2+.8*s.y);g=mix(g,vec3(.9,.42,.08),.45*k.y*u);g=mix(g,vec3(1.,.9,.6),clamp(sw*(1.-m)*.6+.3*fl*s.w+.5*up*u*s.w,0.,1.));
   gl_Position=vec4(p/R*2.-1.,0,1);gl_PointSize=sz;c=vec4(g,br*al);}`,
  `in vec4 c;out vec4 o;void main(){vec2 p=gl_PointCoord*2.-1.;float d=dot(p,p);if(d>1.)discard;float f=1.-d;o=vec4(c.rgb*c.a*f*f,0);}`);
  const bl=prog(gl,QV,`in vec2 v;out vec4 o;uniform sampler2D A;uniform vec2 d;void main(){vec3 c=texture(A,v).rgb*.2;for(int i=1;i<6;i++){float w=exp(-float(i*i)/9.)*.175;c+=(texture(A,v+d*float(i)*1.4).rgb+texture(A,v-d*float(i)*1.4).rgb)*w;}o=vec4(c,1);}`);
@@ -251,13 +257,28 @@ function Stream(cv){
  const size=()=>{const w=innerWidth,h=innerHeight,pr=Math.min(devicePixelRatio||1,2,Math.sqrt(2.6e6/(w*h))),a=Math.round(w*pr),b=Math.round(h*pr);if(a!==W||b!==Y){W=cv.width=a;Y=cv.height=b;fb.forEach(x=>{gl.deleteTexture(x.t);gl.deleteFramebuffer(x.f)});const q=a>>2,r=b>>2,s=a>>4,u=b>>4;fb=[mk(a,b),mk(q,r),mk(q,r),mk(s,u),mk(s,u)]}return pr};
  const pass=(P,src,dst,x,y)=>{gl.bindFramebuffer(gl.FRAMEBUFFER,dst?dst.f:null);gl.viewport(0,0,dst?dst.w:W,dst?dst.h:Y);gl.useProgram(P.p);src.forEach((s,i)=>{gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,s.t);gl.uniform1i(P.u['ABC'[i]],i)});if(P.u.d)gl.uniform2f(P.u.d,x,y);gl.drawArrays(gl.TRIANGLES,0,3)};
  return{
- // the lines of the real photo, so the gold lands on the house that is there
- async house(src){if(ok)return;const im=new Image;im.src=src;await im.decode();const w=520,h=Math.round(520*im.height/im.width),k=document.createElement('canvas');k.width=w;k.height=h;const x=k.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0,w,h);const d=x.getImageData(0,0,w,h).data,g=new Float32Array(w*h);for(let i=0;i<w*h;i++)g[i]=d[i*4]*.4+d[i*4+1]*.5+d[i*4+2]*.1;
-  const cum=new Float32Array(w*h);let sum=0;for(let y=1;y<h-1;y++)for(let q=1;q<w-1;q++){const i=y*w+q,a=g[i+1-w]+2*g[i+1]+g[i+1+w]-g[i-1-w]-2*g[i-1]-g[i-1+w],b=g[i+w-1]+2*g[i+w]+g[i+w+1]-g[i-w-1]-2*g[i-w]-g[i-w+1],m=Math.hypot(a,b),ground=y/h>.74?.12:1;sum+=m>70?Math.min(m,330)*ground:0;cum[i]=sum}
+ async house(src){if(ok)return;const im=new Image;im.src=src;await im.decode();const L=[],Dz=1400,wd=(u,v,z)=>[(u-509)*(Dz-z)/Dz,(v-430)*(Dz-z)/Dz,z],top=wd(0,186,-190)[1],eY=wd(0,322,30)[1],rY=top;
+  // what holds it up: slab, studs, plates, rafters. Gone by the time the finished house is there
+  const bm=[],B=(a,b,o)=>bm.push([a,b,o]),xl=-366,xr=377,zb=-400,g=60,pl=-105;
+  for(const [a,b] of[[[xl,g,0],[xr,g,0]],[[xl,g,zb],[xr,g,zb]],[[xl,g,0],[xl,g,zb]],[[xr,g,0],[xr,g,zb]],[[-165,g,100],[165,g,100]],[[-165,g,0],[-165,g,100]],[[165,g,0],[165,g,100]]]){B(a,b);B(a,b)}
+  for(let i=0;i<=22;i++){const x=xl+(xr-xl)*i/22;B([x,g,0],[x,pl,0]);if(i%2===0)B([x,g,zb],[x,pl,zb])}
+  for(let i=1;i<9;i++){const z=zb*i/9;B([xl,g,z],[xl,pl,z]);B([xr,g,z],[xr,pl,z])}
+  for(const y of[pl,pl-5]){B([xl,y,0],[xr,y,0]);B([xl,y,zb],[xr,y,zb]);B([xl,y,0],[xl,y,zb]);B([xr,y,0],[xr,y,zb])}
+  const ex=wd(107,322,30)[0],fx=wd(905,322,30)[0],rx=wd(217,186,-190)[0],qx=wd(813,186,-190)[0];
+  for(let i=0;i<=18;i++){const k=i/18,a=ex+(fx-ex)*k,b=rx+(qx-rx)*k;B([a,eY,30],[b,rY,-190]);if(i%2===0)B([a,eY,-430],[b,rY,-190])}
+  B([rx,rY,-190],[qx,rY,-190]);B([ex,eY,-430],[fx,eY,-430]);B([ex,eY,30],[ex,eY,-430]);B([fx,eY,30],[fx,eY,-430]);
+  const ap=wd(509,199,90),e1=wd(319,311,90),e2=wd(700,311,90);for(const k of[0]){for(const e of[e1,e2]){const a=[0,1,2].map(q=>e[q]+(ap[q]-e[q])*k);B(a,[a[0],a[1],30-220*cl((eY-a[1])/(eY-rY))])}}
+  const len=bm.map(([a,b])=>Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2])),tot=len.reduce((a,b)=>a+b,0),ns=Math.round(n*.46);
+  bm.forEach(([a,b],i)=>{for(let c=Math.round(ns*len[i]/tot);c--;){const u=rnd(),j=()=>(rnd()-.5)*1.6,p=[0,1,2].map(q=>a[q]+(b[q]-a[q])*u+j());L.push([p[0],Math.min(g,p[1]),p[2],0,1])}});
+  // the finished face, taken from the real photo: roofline, truss, posts, windows, door
+  const w=520,h=Math.round(520*im.height/im.width),k=document.createElement('canvas');k.width=w;k.height=h;const x=k.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0,w,h);const d=x.getImageData(0,0,w,h).data,gr=new Float32Array(w*h);for(let i=0;i<w*h;i++)gr[i]=d[i*4]*.4+d[i*4+1]*.5+d[i*4+2]*.1;
+  const f=916/w,cum=new Float32Array(w*h);let sum=0;for(let y=1;y<h-1;y++)for(let q=1;q<w-1;q++){const i=y*w+q,a=gr[i+1-w]+2*gr[i+1]+gr[i+1+w]-gr[i-1-w]-2*gr[i-1]-gr[i-1+w],b=gr[i+w-1]+2*gr[i+w]+gr[i+w+1]-gr[i-w-1]-2*gr[i-w]-gr[i-w+1],m=Math.hypot(a,b),X=q*f,Y=y*f,out=Y<178||X<100||X>912||(X<141&&Y>340)||(X>838&&Y>300)||(X>868&&Y>262)?0:Y>498?.05:Y>484?.3:1;sum+=m>56?Math.min(m,330)*out:0;cum[i]=sum}
   for(let i=1;i<w*h;i++)if(cum[i]<cum[i-1])cum[i]=cum[i-1];
-  const P=Array.from({length:n},()=>{const v=rnd()*sum;let a=0,b=w*h-1;while(a<b){const m=a+b>>1;if(cum[m]<v)a=m+1;else b=m}return[(a%w+rnd())/w,((a/w|0)+rnd())/h]});mix(P);const f=new Float32Array(n*2);P.forEach((p,i)=>f.set(p,i*2));gl.bindBuffer(gl.ARRAY_BUFFER,b2);gl.bufferData(gl.ARRAY_BUFFER,f,gl.STATIC_DRAW);ok=true},
+  while(L.length<n){const r=rnd()*sum;let a=0,b=w*h-1;while(a<b){const m=a+b>>1;if(cum[m]<r)a=m+1;else b=m}const X=(a%w+rnd())*f,Y=((a/w|0)+rnd())*f;
+   const por=Y<327&&Y>196&&Math.abs(X-509)<(Y-196)*1.7+8&&Math.abs(X-509)<196||(Y>=300&&(Math.abs(X-361)<15||Math.abs(X-657)<15)),z=por?90:Y>491?Math.min(160,Dz-Dz*60/(Y-430)):Y<326?30-220*cl((322-Y)/136):0,p=wd(X,Y,z);L.push([p[0],Math.min(g,p[1]),z,0,0])}
+  L.length=n;mix(L);const D3=new Float32Array(n*5);L.forEach((p,i)=>D3.set(p,i*5));gl.bindBuffer(gl.ARRAY_BUFFER,b2);gl.bufferData(gl.ARRAY_BUFFER,D3,gl.STATIC_DRAW);ok=true},
  draw(o){const pr=size();gl.bindFramebuffer(gl.FRAMEBUFFER,fb[0].f);gl.viewport(0,0,W,Y);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
-  if(o.k>.002){gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);const u=pp.u,v=o.v;gl.useProgram(pp.p);gl.uniform2f(u.R,W,Y);gl.uniform2f(u.C,o.x*pr,Y-o.y*pr);gl.uniform1f(u.S,o.S*pr);gl.uniform1f(u.T,o.t);gl.uniform1f(u.G,o.G);gl.uniform1f(u.P,o.P);gl.uniform1f(u.pr,pr);gl.uniform1f(u.al,o.al);gl.uniform1f(u.tall,v.tall?1:0);gl.uniform4f(u.V,v.x,v.y,v.sx,v.sy);gl.uniform4f(u.Q,v.l*pr,v.t*pr,v.w*pr,v.h*pr);
+  if(o.k>.002){gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);const u=pp.u,v=o.v;gl.useProgram(pp.p);gl.uniform2f(u.R,W,Y);gl.uniform2f(u.C,o.x*pr,Y-o.y*pr);gl.uniform1f(u.S,o.S*pr);gl.uniform1f(u.T,o.t);gl.uniform1f(u.G,o.G);gl.uniform1f(u.P,o.P);gl.uniform1f(u.Bd,o.Bd);gl.uniform1f(u.yaw,o.yaw);gl.uniform1f(u.pit,o.pit);gl.uniform1f(u.zo,o.zo);gl.uniform1f(u.se,o.se);gl.uniform2f(u.Hs,o.hx*pr,-o.hy*pr);gl.uniform1f(u.pr,pr);gl.uniform1f(u.al,o.al);gl.uniform1f(u.tall,v.tall?1:0);gl.uniform4f(u.V,v.x,v.y,v.sx,v.sy);gl.uniform4f(u.Q,v.l*pr,v.t*pr,v.w*pr,v.h*pr);
    gl.bindVertexArray(va);gl.drawArrays(gl.POINTS,0,n);gl.disable(gl.BLEND);gl.bindVertexArray(null);
    pass(bl,[fb[0]],fb[1],1/fb[1].w,0);pass(bl,[fb[1]],fb[2],0,1/fb[1].h);pass(bl,[fb[2]],fb[3],1/fb[3].w,0);pass(bl,[fb[3]],fb[4],0,1/fb[3].h)}
   gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,W,Y);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);if(o.k>.002){gl.useProgram(fin.p);gl.uniform1f(fin.u.k,o.k);pass(fin,[fb[0],fb[2],fb[4]],null)}}}}
@@ -277,19 +298,21 @@ function filmStep(dt){const b=film.getBoundingClientRect(),vh=innerHeight;if(b.t
 let H=null,Fr=null,t=0,on=D.classList.contains('in'),sel=0,auto=!calm,idle=0,lit=false,rush=0,pace=1;
 try{H=House($('#hc'));$('#hc').addEventListener('webglcontextlost',e=>{e.preventDefault();H=null;D.classList.add('nogl')})}catch(e){D.classList.add('nogl')}
 $('#gl').addEventListener('webglcontextlost',e=>{e.preventDefault();Fr=null;$('#gl').style.display='none';if(on)done()});
-try{if(on)Fr=Stream($('#gl'))}catch(e){on=false;D.classList.remove('in')}
-const svg=$('#im svg'),lk=$('.lock'),mp=$('#im .m'),pn=$('#im .p'),iw=$('#iw'),nl=[document.querySelector('nav .mk'),document.querySelector('nav .wd')],nr=[...document.querySelectorAll('nav .lk,nav .ph')],say=$('.say'),hm=$('#homes'),POUR=3.75;
+try{if(on)Fr=Stream($('#gl'))}catch(e){console.warn('opening:',e);on=false;D.classList.remove('in')}
+const svg=$('#im svg'),lk=$('.lock'),mp=$('#im .m'),pn=$('#im .p'),iw=$('#iw'),nl=[document.querySelector('nav .mk'),document.querySelector('nav .wd')],nr=[...document.querySelectorAll('nav .lk,nav .ph')],say=$('.say'),hm=$('#homes'),POUR=2.85;
 words(0);
-function light(){if(lit)return;lit=true;H&&H.show(sel)}
-function done(){on=false;document.body.style.overflow='';D.classList.remove('in');for(const e of[say,hm,...nl,...nr]){e.style.opacity='';e.style.transform=''}light()}
-function wipe(e,a,b){const x=a*78,y=118-b*140;e.style.maskImage=e.style.webkitMaskImage=b>0?`linear-gradient(90deg,#000 ${y-24}%,#0000 ${y}%)`:`linear-gradient(90deg,#0000 ${50-x}%,#000 ${50-x+26}%,#000 ${50+x-26}%,#0000 ${50+x}%)`;e.style.opacity=sm(a/.35)}
-function intro(dt){pace+=((rush?(t<POUR?3:1.7):1)-pace)*(1-Math.exp(-7*dt));t+=dt*pace;if(t>POUR+1.7)document.body.style.overflow='auto';const r=svg.getBoundingClientRect(),S=r.width/2.24,v=H?H.view():{x:0,y:0,sx:1,sy:1,l:0,t:0,w:1,h:1},G=cl((t-.75)/2.1),P=cl((t-POUR)/2),n=innerWidth<821?2.1:1;
- Fr.draw({t:t+.35,G,P,S,x:r.left+r.width/2,y:r.top+r.height/2,v,al:n*(.5-.2*sm((t-1.6)/1.1)),k:sm(t/.6)*(1-sm((t-POUR-1.95)/1.5))});
- const a=sm((t-2.35)/.8),b=sm((t-POUR)/.7);mp.style.opacity=a*(1-b);pn.style.opacity=a*(1-b);lk.style.transform=`scale(${1+.035*sm((t-2.2)/2.2)})`;
- wipe(iw,sm((t-2.05)/1.4),sm((t-POUR+.15)/.8));
- $('#in').style.background=`rgba(7,9,8,${1-sm((t-POUR-.5)/1)})`;if(t>POUR+1.15)light();
- const s=(q,y)=>{const o=sm((t-POUR-q)/1.15);return[o,`translateY(${(1-o)*y}px)`]};[say.style.opacity,say.style.transform]=s(1.35,16);[hm.style.opacity,hm.style.transform]=s(1.6,10);nl.forEach(e=>e.style.opacity=s(1.15,0)[0]);nr.forEach(e=>e.style.opacity=s(1.35,0)[0]);
- if(t>POUR+3.5)done()}
+function light(){if(!on)H&&H.rest();if(lit)return;lit=true;H&&H.show(sel)}
+function done(){on=false;D.classList.remove('in','go');for(const e of[say,hm,...nl,...nr]){e.style.opacity='';e.style.transform=''}light()}
+function wipe(e,a,b){const x=a*78,y=b*150-30;e.style.maskImage=e.style.webkitMaskImage=b>0?`linear-gradient(180deg,#0000 ${y}%,#000 ${y+45}%)`:`linear-gradient(90deg,#0000 ${50-x}%,#000 ${50-x+26}%,#000 ${50+x-26}%,#0000 ${50+x}%)`;e.style.opacity=sm(a/.35)}
+function intro(dt){pace+=((rush?(t<POUR?3:2.2):1)-pace)*(1-Math.exp(-7*dt));t+=dt*pace;const q=t-POUR;if(q>3.6)D.classList.add('go');
+ const r=svg.getBoundingClientRect(),S=r.width/2.24,v=H?H.view():{x:0,y:0,sx:1,sy:1,l:0,t:0,w:1,h:1},G=cl((t-.45)/1.75),io5=x=>{x=cl(x);return x*x*x*(x*(x*6-15)+10)},se=io5((q-2.35)/1.35),nar=innerWidth<821?2:1;
+ const hx=v.l+(509/916-v.x)/v.sx*v.w,hy=v.t+(345/672-v.y)/v.sy*v.h,hw=.88/v.sx*v.w,z0=Math.min(1.06,(nar>1?.78:.86)*innerWidth/hw);
+ Fr.draw({t:t+.4,G,P:cl(q/1.25),Bd:cl((q-.8)/2.3),yaw:-.8*(1-io5((q-.7)/3)),pit:.3*(1-io5((q-.8)/2.9)),zo:z0+(1-z0)*se,se,hx:(innerWidth/2-hx)*(1-se),hy:(innerHeight*.5-hy)*(1-se),S,x:r.left+r.width/2,y:r.top+r.height/2,v,al:nar*(.5-.2*sm((t-1.2)/1))*(1-sm((q-.6)/.9))+cl(hw*z0/900,.74,2)*sm((q-.6)/.9),k:sm(t/.5)*(1-sm((q-3.75)/1.5))});
+ const a=sm((t-1.75)/.7),b=sm(q/.55);mp.style.opacity=a*(1-b);pn.style.opacity=a*(1-b);lk.style.transform=`scale(${1+.03*sm((t-1.6)/1.9)})`;
+ wipe(iw,sm((t-1.5)/1.2),sm((q+.1)/.7));
+ $('#in').style.background=`rgba(7,9,8,${1-sm((q-2.7)/1)})`;if(q>3.1)light();
+ const s=(w,y)=>{const o=sm((q-w)/1.1);return[o,`translateY(${(1-o)*y}px)`]};[say.style.opacity,say.style.transform]=s(3.1,16);[hm.style.opacity,hm.style.transform]=s(3.35,10);nl.forEach(e=>e.style.opacity=s(2.9,0)[0]);nr.forEach(e=>e.style.opacity=s(3.1,0)[0]);
+ if(q>5.35)done()}
 function skip(){rush=1}
 ['wheel','touchstart','keydown','pointerdown'].forEach(n=>addEventListener(n,skip,{passive:true}));
 function pick(i,user){if(user)auto=false;sel=i;idle=0;words(i);H&&H.show(i)}
