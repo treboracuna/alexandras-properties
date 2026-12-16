@@ -106,7 +106,7 @@ html{scroll-behavior:smooth}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.film{height:100svh}.cap{opacity:0!important;visibility:hidden!important}.cap:nth-of-type(3){opacity:1!important;visibility:visible!important}.ph2 .o{transition:none}}
 /* the opening */
 #in{display:none;position:fixed;inset:0;z-index:10;align-items:center;justify-content:center;background:var(--bg)}
-.in #in{display:flex}html.in{overflow:hidden;scrollbar-gutter:stable}html.in.go{overflow:auto}
+.in #in{display:flex}html.in{overflow:hidden;scrollbar-gutter:stable}html.in.roll{overflow:auto}
 #gl{display:none;position:fixed;inset:0;width:100%;height:100%;z-index:11;pointer-events:none}.in #gl{display:block}
 .lock{position:relative;z-index:12;width:min(74vw,62svh,34rem)}.lock svg{display:block;overflow:visible}
 #im{width:48%;margin:0 auto 7%}#iw{width:100%;opacity:0}.lock{will-change:transform}
@@ -147,7 +147,7 @@ fbq("track","PageView");
 <linearGradient id="gm" gradientUnits="userSpaceOnUse" x1="396" x2="620"><stop stop-color="#EED776"/><stop offset=".3" stop-color="#F8F793"/><stop offset=".48" stop-color="#FBFCA9"/><stop offset=".72" stop-color="#EFE274"/><stop offset="1" stop-color="#E6C23F"/></linearGradient>
 <linearGradient id="gw" gradientUnits="userSpaceOnUse" x1="274" x2="741"><stop stop-color="#C68F38"/><stop offset=".15" stop-color="#D6B260"/><stop offset=".3" stop-color="#E9DC90"/><stop offset=".48" stop-color="#F5F9AE"/><stop offset=".64" stop-color="#E9DF8E"/><stop offset=".8" stop-color="#D7B261"/><stop offset="1" stop-color="#C17D28"/></linearGradient>
 </defs></svg>
-<script>{const d=document.documentElement;const n=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!location.hash&&!(n&&n.type==='back_forward'))d.classList.add('in')}</script>
+<script>{const d=document.documentElement;const n=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!location.hash&&!(n&&n.type==='back_forward')){d.classList.add('in');try{history.scrollRestoration='manual'}catch(e){}}}</script>
 <a class="skip" href="#main">Skip to content</a>
 <main id="main"><div class="hero" id="hero">
  <div class="pic"><canvas id="hc" role="img" aria-label="An Exclusiva home at dusk with its lights on"></canvas><img id="hi" src="/images/exclusiva/3618-satellite-on.webp" alt="An Exclusiva home at dusk with its lights on"></div>
@@ -302,9 +302,9 @@ try{if(on)Fr=Stream($('#gl'))}catch(e){console.warn('opening:',e);on=false;D.cla
 const svg=$('#im svg'),lk=$('.lock'),mp=$('#im .m'),pn=$('#im .p'),iw=$('#iw'),nl=[document.querySelector('nav .mk'),document.querySelector('nav .wd')],nr=[...document.querySelectorAll('nav .lk,nav .ph')],say=$('.say'),hm=$('#homes'),POUR=2.85;
 words(0);
 function light(){if(!on)H&&H.rest();if(lit)return;lit=true;H&&H.show(sel)}
-function done(){on=false;D.classList.remove('in','go');for(const e of[say,hm,...nl,...nr]){e.style.opacity='';e.style.transform=''}light()}
+function done(){on=false;D.classList.remove('in','roll');try{history.scrollRestoration='auto'}catch(e){};for(const e of[say,hm,...nl,...nr]){e.style.opacity='';e.style.transform=''}light()}
 function wipe(e,a,b){const x=a*78,y=b*150-30;e.style.maskImage=e.style.webkitMaskImage=b>0?`linear-gradient(180deg,#0000 ${y}%,#000 ${y+45}%)`:`linear-gradient(90deg,#0000 ${50-x}%,#000 ${50-x+26}%,#000 ${50+x-26}%,#0000 ${50+x}%)`;e.style.opacity=sm(a/.35)}
-function intro(dt){pace+=((rush?(t<POUR?3:2.2):1)-pace)*(1-Math.exp(-7*dt));t+=dt*pace;const q=t-POUR;if(q>3.6)D.classList.add('go');
+function intro(dt){pace+=((rush?(t<POUR?3:2.2):1)-pace)*(1-Math.exp(-7*dt));t+=dt*pace;const q=t-POUR;if(q>3.6)D.classList.add('roll');
  const r=svg.getBoundingClientRect(),S=r.width/2.24,v=H?H.view():{x:0,y:0,sx:1,sy:1,l:0,t:0,w:1,h:1},G=cl((t-.45)/1.75),io5=x=>{x=cl(x);return x*x*x*(x*(x*6-15)+10)},se=io5((q-2.35)/1.35),nar=innerWidth<821?2:1;
  const hx=v.l+(509/916-v.x)/v.sx*v.w,hy=v.t+(345/672-v.y)/v.sy*v.h,hw=.88/v.sx*v.w,z0=Math.min(1.06,(nar>1?.78:.86)*innerWidth/hw);
  Fr.draw({t:t+.4,G,P:cl(q/1.25),Bd:cl((q-.8)/2.3),yaw:-.8*(1-io5((q-.7)/3)),pit:.3*(1-io5((q-.8)/2.9)),zo:z0+(1-z0)*se,se,hx:(innerWidth/2-hx)*(1-se),hy:(innerHeight*.5-hy)*(1-se),S,x:r.left+r.width/2,y:r.top+r.height/2,v,al:nar*(.5-.2*sm((t-1.2)/1))*(1-sm((q-.6)/.9))+cl(hw*z0/900,.74,2)*sm((q-.6)/.9),k:sm(t/.5)*(1-sm((q-3.75)/1.5))});
@@ -321,7 +321,7 @@ $('#again').onclick=e=>{e.stopPropagation();if(calm)return;scrollTo({top:0,behav
 function step(dt){if(on)intro(dt);else if(auto&&!document.hidden&&scrollY<innerHeight*.6&&(idle+=dt)>8.5)pick((sel+1)%3);if(H&&(lit||on)&&scrollY<innerHeight)H.step(dt);filmStep(dt)}
 window.EXO={step,pick};
 document.querySelectorAll('[data-cta]').forEach(a=>a.addEventListener('click',()=>{if(window.gtag)gtag('event','cta_click',{button:a.textContent.trim(),pressed_at:'exclusiva-'+a.dataset.cta})}));
-const start=()=>{if(on&&Fr){H&&H.warm();intro(.0001);t=0}if(!on)light();let last=0,av=.0166;const loop=n=>{const raw=Math.min(.05,(n-last)/1000||.016);last=n;av+=(raw-av)*.25;const dt=on?av:raw;step(dt);requestAnimationFrame(loop)};if(!/[?&]hold/.test(location.search))requestAnimationFrame(loop);window.EXO.ok=1};
+const start=()=>{if(on&&Fr){scrollTo({top:0,behavior:'instant'});H&&H.warm();intro(.0001);t=0}if(!on)light();let last=0,av=.0166;const loop=n=>{const raw=Math.min(.05,(n-last)/1000||.016);last=n;av+=(raw-av)*.25;const dt=on?av:raw;step(dt);requestAnimationFrame(loop)};if(!/[?&]hold/.test(location.search))requestAnimationFrame(loop);window.EXO.ok=1};
 const wait=Promise.all([H?H.ready:0,on&&Fr?Fr.house(PHOTO[0].off):0]).catch(()=>{});Promise.race([wait,new Promise(r=>setTimeout(r,2500))]).then(start);
 }
 </script>
