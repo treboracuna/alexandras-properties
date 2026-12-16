@@ -7,7 +7,9 @@ import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
 const SHA = process.env.VERCEL_GIT_COMMIT_SHA || 'local';
 const PLACEHOLDER = '__BUILD_SHA__';
 
-const files = readdirSync('.').filter(f => f.endsWith('.html'));
+const html = d => readdirSync(d).filter(f => f.endsWith('.html'));
+// the TexAcuna lead pages live one folder down
+const files = [...html('.'), ...html('texacuna').map(f => `texacuna/${f}`)];
 if (files.length === 0) {
   console.error('stamp: FAIL - no .html files at repo root');
   process.exit(1);
