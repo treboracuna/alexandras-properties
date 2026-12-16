@@ -179,6 +179,10 @@ main{overflow-x:clip;}
 .duo .one{width:88%;}
 .tag{position:absolute;left:0;bottom:0;background:var(--navy);color:var(--cream);font-size:13px;font-weight:600;padding:8px 14px;}
 
+.aside{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(26px,4vw,70px);align-items:center;}
+.aside .print{padding:10px 10px 34px;}
+.aside h3{margin-top:0;}
+
 /* THREE GENERATIONS */
 .gen{position:relative;overflow:hidden;background:var(--navy);}
 .gen-in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:stretch;}
@@ -260,6 +264,8 @@ main{overflow-x:clip;}
   .who{bottom:12px;gap:34px;}
 }
 @media (max-width:760px){
+  .aside{grid-template-columns:minmax(0,1fr);}
+  .aside .print{max-width:260px;}
   .early,.gen-in{grid-template-columns:minmax(0,1fr);}
   .early .words{order:-1;}
   .gen .father{min-height:0;aspect-ratio:1/1.15;}
@@ -449,6 +455,14 @@ fbq("track","PageView");
       <p class="fact up">Homes built to last centuries.</p>
       <a class="go up" href="/exclusiva">See the homes <span aria-hidden="true">&rarr;</span></a>
     </article>
+    <article class="ch aside" id="lux" data-y="2024">
+      <figure class="print up"><img src="/images/about/lux-lounge.webp" alt="Robert and Leticia Acuña at the Lux Lounge ribbon cutting in McAllen, holding a plaque" width="550" height="688" loading="lazy" decoding="async"></figure>
+      <div>
+        <h3 class="up">Lux Lounge</h3>
+        <p class="tx up">In the mid-2020s the family went into hospitality with partners. Within weeks, conflicting priorities became clear. The Acuña family exited cleanly and kept the appetite.</p>
+        <p class="fact up">Hospitality comes back when the timing and the partners are right.</p>
+      </div>
+    </article>
     <article class="ch" id="today" data-y="Today">
       <div class="shot wide"><img src="/images/plaza/plaza-hero-v2.webp" alt="Alexandra's Plaza going up on Monte Cristo Road in Edinburg" width="1920" height="1080" loading="lazy" decoding="async"></div>
       <h3 class="up">Alexandra's Properties</h3>
@@ -484,7 +498,7 @@ fbq("track","PageView");
   <ul class="fam">
     <li class="up"><b>Robert Acuña</b><span>Co-Founder</span></li>
     <li class="up"><b>Leticia Acuña</b><span>Co-Founder</span></li>
-    <li class="up"><b>Jennifer Alexandra Perez</b><span>The name behind Alexandra's</span></li>
+    <li class="up"><b>Jennifer Alexandra Perez</b><span>Payroll and Finance Manager &middot; The name behind Alexandra's</span></li>
     <li class="up"><b>David Perez</b><span>Contract Manager</span></li>
     <li class="up"><b>Robert Acuña III</b><span>Contract Manager</span></li>
     <li class="up"><b>Trebor Acuña</b><span>Project Manager and Organization Advisor</span></li>
@@ -546,7 +560,7 @@ function toggleMobileMenu(){
     roll.classList.toggle('word',!n);
     all('.roll .wd').forEach(function(w){w.classList.toggle('on',w.getAttribute('data-w')===y);});
     if(n)for(var i=0;i<4;i++)ds[i].style.transform='translateY(-'+(+y[i])+'em)';
-    pk.forEach(function(a,i){var on=chs[i].getAttribute('data-y')===y;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');});
+    pk.forEach(function(a){var on=a.firstElementChild.textContent===y;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');});
   }
   year('2003');
 
