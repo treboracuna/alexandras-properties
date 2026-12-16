@@ -205,52 +205,13 @@ img{display:block;}
 @keyframes fill{0%{opacity:0;}45%{opacity:1;}100%{opacity:1;}}
 @keyframes nudge{0%,55%,100%{transform:none;}75%{transform:translateX(9px);}}
 @keyframes up{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
-@keyframes bzin{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:none;}}
 
-/* ONE BUSINESS, OPENED */
-.stage{position:fixed;inset:0;z-index:60;display:none;background:#fff;}
-.stage.open{display:block;}
-.biz{position:absolute;inset:0;display:none;background:#fff;}
-.biz.was{display:flex;z-index:1;}
-.biz.cur{display:flex;z-index:2;}
-.biz.cur .bz-mid>*{animation:bzin .6s ease both;}
-.biz.cur .bz-mid>*:nth-child(2){animation-delay:.08s;}
-.biz.cur .bz-mid>*:nth-child(n+3){animation-delay:.16s;}
-.bz-ph{position:relative;flex:0 0 58%;overflow:hidden;background:#0b0b0b;cursor:pointer;}
-.bz-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
-.biz.cur .bz-ph img{animation:drift 14s ease-out both;}
-.bz-tx{flex:1;min-width:0;display:flex;flex-direction:column;padding:34px clamp(26px,4vw,76px) 40px;overflow-y:auto;color:#141414;background:linear-gradient(rgba(255,255,255,.5),rgba(255,255,255,.5)),url("images/lobby/wall.jpg") center/cover no-repeat var(--paper);}
-.bz-top{display:flex;justify-content:space-between;align-items:center;gap:16px;}
-.bz-back{display:flex;align-items:center;gap:10px;height:44px;background:none;border:0;cursor:pointer;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-ink);}
-.bz-mid{flex:1;display:flex;flex-direction:column;justify-content:center;gap:18px;padding:22px 0;}
-.bz-yr,.bz-fact b{font-variant-numeric:lining-nums;}
-.bz-yr{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:600;font-size:clamp(24px,1.9vw,36px);color:var(--gold-ink);}
-.biz h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:clamp(40px,4.2vw,84px);line-height:1.02;}
-.bz-rule{width:56px;height:1px;background:#b8963c;}
-.biz p{font-size:clamp(15.5px,1.1vw,20px);line-height:1.75;color:#2b2b2b;max-width:30em;}
-.biz p.bz-q{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:600;font-size:clamp(19px,1.5vw,27px);line-height:1.45;color:#141414;border-left:2px solid var(--gold);padding-left:18px;}
-.bz-fact{display:flex;align-items:center;gap:18px;margin-top:6px;}
-.bz-fact b{font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(46px,3.6vw,72px);font-weight:600;line-height:1;color:var(--gold-ink);white-space:nowrap;}
-.bz-fact span{font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;line-height:1.7;color:#4a463d;max-width:20em;}
-.bz-btns{display:flex;flex-wrap:wrap;gap:14px;align-items:center;}
-.go{display:inline-block;background:var(--ink);color:#fff;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:17px 20px;white-space:nowrap;transition:background .25s;}
-.go:hover{background:#2c2c2c;}
-.nx{display:inline-block;background:rgba(255,255,255,.6);border:1px solid var(--ink);color:var(--ink);font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:16px 18px;white-space:nowrap;transition:color .25s,border-color .25s;}
-.nx:hover{border-color:var(--gold-ink);color:var(--gold-ink);}
 .arr{flex:none;animation:nudge 2.6s ease-in-out infinite;}
-/* the next business is already in view at the edge, moving, as a photo. Touch it and it opens over this one. */
-.peek{position:relative;display:block;width:100%;height:clamp(96px,15vh,150px);flex:none;margin-top:22px;border:0;padding:0;overflow:hidden;background:#0b0b0b;color:#fff;cursor:pointer;text-align:left;}
-.peek img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:peek 9s ease-in-out infinite alternate;}
-.peek::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(0,0,0,.93) 0,rgba(0,0,0,.84) 48%,rgba(0,0,0,.12) 100%);transition:opacity .4s;}
-.peek:hover::before,.peek:focus-visible::before{opacity:.82;}
-.pk-tx{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:0 24px;font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(21px,1.7vw,32px);font-weight:600;letter-spacing:.06em;line-height:1.15;text-shadow:0 1px 10px rgba(0,0,0,.75);}
-.pk-tx .arr{color:var(--gold);}
-@keyframes peek{from{transform:scale(1.02);}to{transform:scale(1.14);}}
 
 /* PHONE: the next business, one thumb away */
 .ahead{display:none;position:fixed;left:0;right:0;bottom:0;z-index:30;height:58px;}
-.ahead button,.ahead a{flex:1;min-width:0;display:flex;align-items:center;gap:14px;border:0;background:var(--gold);color:#070707;font-size:13px;font-weight:700;letter-spacing:.06em;cursor:pointer;padding:0 20px 0 0;text-align:left;}
-.ahead a{justify-content:center;padding:0 12px;}
+.ahead a{flex:1;min-width:0;display:flex;align-items:center;gap:14px;border:0;background:var(--gold);color:#070707;font-size:13px;font-weight:700;letter-spacing:.06em;cursor:pointer;padding:0 20px 0 0;text-align:left;}
+#ahead-call{justify-content:center;padding:0 12px;}
 .ahead img{flex:none;width:84px;height:58px;object-fit:cover;}
 .ahead span{flex:1;min-width:0;}
 
@@ -299,12 +260,6 @@ img{display:block;}
   .t-tax .lb,.t-plaza .lb,.t-tw .lb{justify-content:center;padding:18px;}
   .nm,.t-tw .nm,.t-ex .nm,.t-gwin .nm{font-size:24px;letter-spacing:.14em;}
   .t-story .nm{font-size:32px;}
-  .biz{flex-direction:column;overflow-y:auto;}
-  .bz-ph{flex:0 0 36vh;}
-  .bz-tx{flex:1 0 auto;overflow:visible;padding:8px 24px 28px;gap:0;}
-  .bz-mid{justify-content:flex-start;gap:14px;padding:10px 0 22px;}
-  .bz-btns{flex-direction:column;align-items:stretch;gap:10px;}
-  .go,.nx{display:block;width:100%;text-align:center;white-space:normal;}
 }
 @media (max-width:640px){
   body{padding-bottom:58px;}
@@ -333,7 +288,7 @@ img{display:block;}
   .js .grid .ph{opacity:1;filter:none;animation:none!important;}
   .js .grid .gr{width:34px;animation:none!important;}
   .js .grid.lit .t::before{animation:none;}
-  .t.on .ds,.arr,.peek img,.biz.cur .bz-ph img,.biz.cur .bz-mid>*,.t.live .ph img,.t.live::after{animation:none!important;}
+  .t.on .ds,.arr,.t.live .ph img,.t.live::after{animation:none!important;}
   .em .dr{stroke-dashoffset:0;animation:none!important;}
   .em .fl{opacity:1;animation:none!important;}
   .ph img,.sh,.ds,.em,.gr{transition:none;}
@@ -382,16 +337,16 @@ fbq("track","PageView");
     <div class="bar-util">Edinburg, Texas. Since 2003.</div>
     <nav class="bar-nav" aria-label="Primary">
       <div class="nv"><a class="nl" href="/about">Our Story</a></div>
-      <div class="nv"><a class="nl" href="https://www.txwideinsurance.com" target="_blank" rel="noopener">Texaswide Insurance</a>
+      <div class="nv"><a class="nl" href="https://www.txwideinsurance.com">Texaswide Insurance</a>
         <div class="pn"><div class="pn-in">
           <div class="pn-cols">
-            <div><h3>The agency</h3><a href="https://www.txwideinsurance.com" target="_blank" rel="noopener">Visit Texaswide Insurance</a><p>Independent. Families, seniors and businesses across Texas.</p></div>
+            <div><h3>The agency</h3><a href="https://www.txwideinsurance.com">Visit Texaswide Insurance</a><p>Independent. Families, seniors and businesses across Texas.</p></div>
             <div><h3>Offices</h3><p>Edinburg</p><p>San Juan</p><p>McAllen</p><a href="tel:+19563810055">(956) 381-0055</a></div>
           </div>
           <div class="pn-ph"><img src="images/offices/texaswide-sign.webp" alt="" width="1600" height="900" loading="lazy" decoding="async" style="object-position:35% 45%"></div>
         </div></div>
       </div>
-      <div class="nv"><a class="nl" href="https://www.txwideinsurance.com/electronic-tax-filing" target="_blank" rel="noopener">Electronic Tax Filing</a></div>
+      <div class="nv"><a class="nl" href="https://www.txwideinsurance.com/electronic-tax-filing">Electronic Tax Filing</a></div>
     </nav>
   </div>
   <a href="/" class="brand" aria-label="The Acuña Organizations, home">
@@ -444,8 +399,8 @@ fbq("track","PageView");
   <a href="/about" onclick="toggleMobileMenu()">Our Story</a>
   <a href="/alexandras-properties" onclick="toggleMobileMenu()">Alexandra's Properties</a>
   <a href="/exclusiva" onclick="toggleMobileMenu()">Exclusiva Homes</a>
-  <a href="https://www.txwideinsurance.com" target="_blank" rel="noopener">Texaswide Insurance</a>
-  <a href="https://www.txwideinsurance.com/electronic-tax-filing" target="_blank" rel="noopener">Electronic Tax Filing</a>
+  <a href="https://www.txwideinsurance.com">Texaswide Insurance</a>
+  <a href="https://www.txwideinsurance.com/electronic-tax-filing">Electronic Tax Filing</a>
   <a href="/texacuna" onclick="toggleMobileMenu()">TexAcuna Labs</a>
   <a href="https://www.amazon.com/dp/B0GXC5KZKX" target="_blank" rel="noopener noreferrer">Books</a>
   <a href="tel:+19563810055" class="mm-call">Call Now</a>
@@ -458,12 +413,12 @@ fbq("track","PageView");
     <span class="sh"></span>
     <span class="lb"><span class="yr">The Family</span><span class="gr"></span><h2 class="nm">Our Story</h2><span class="em" aria-hidden="true"><svg viewBox="0 0 48 32"><path class="dr" pathLength="1" style="--k:0.00s" d="M17 5a11 11 0 1 1 0 22a11 11 0 1 1 0-22"/><path class="dr" pathLength="1" style="--k:0.35s" d="M31 5a11 11 0 1 1 0 22a11 11 0 1 1 0-22"/></svg></span><span class="ds">The family behind every business on this page. Edinburg, since 2003.</span></span>
   </a>
-  <a class="t t-tax" href="https://www.txwideinsurance.com/electronic-tax-filing" target="_blank" rel="noopener" data-biz="tax" style="--d:1s">
+  <a class="t t-tax" href="https://www.txwideinsurance.com/electronic-tax-filing" data-biz="tax" style="--d:1s">
     <span class="ph"><img src="images/offices/etf-sign.webp" alt="The Electronic Tax Filing sign on the Edinburg office" width="787" height="1400" decoding="async" loading="lazy" style="object-position:50% 30%"></span>
     <span class="sh"></span>
     <span class="lb"><span class="yr">2003</span><span class="gr"></span><h2 class="nm">Electronic Tax Filing</h2><span class="em" aria-hidden="true"><svg viewBox="0 0 32 32"><path class="dr" pathLength="1" style="--k:0.00s" d="M7 2h13l6 6v22H7z"/><path class="dr" pathLength="1" style="--k:0.50s" d="M11.5 18.5l4 4L22 14"/></svg></span><span class="ds">Tax preparation handled correctly, every year, since 2003. No drama.</span></span>
   </a>
-  <a class="t t-tw" href="https://www.txwideinsurance.com" target="_blank" rel="noopener" data-biz="tw" style="--d:1.6s">
+  <a class="t t-tw" href="https://www.txwideinsurance.com" data-biz="tw" style="--d:1.6s">
     <span class="ph"><img src="images/offices/texaswide-sign.webp" alt="The Texaswide Insurance sign on the Edinburg office" width="1600" height="900" decoding="async" loading="lazy" style="object-position:50% 35%"></span>
     <span class="sh"></span>
     <span class="lb"><span class="yr">2016</span><span class="gr"></span><h2 class="nm">Texaswide Insurance</h2><span class="em" aria-hidden="true"><svg viewBox="0 0 120 28"><path class="fl" style="--k:0.00s" d="M12 5l2.9 6.1 6.6.9-4.8 4.6 1.2 6.6-5.9-3.2-5.9 3.2 1.2-6.6-4.8-4.6 6.6-.9z"/><path class="fl" style="--k:0.22s" d="M36 5l2.9 6.1 6.6.9-4.8 4.6 1.2 6.6-5.9-3.2-5.9 3.2 1.2-6.6-4.8-4.6 6.6-.9z"/><path class="fl" style="--k:0.44s" d="M60 5l2.9 6.1 6.6.9-4.8 4.6 1.2 6.6-5.9-3.2-5.9 3.2 1.2-6.6-4.8-4.6 6.6-.9z"/><path class="fl" style="--k:0.66s" d="M84 5l2.9 6.1 6.6.9-4.8 4.6 1.2 6.6-5.9-3.2-5.9 3.2 1.2-6.6-4.8-4.6 6.6-.9z"/><path class="fl" style="--k:0.88s" d="M108 5l2.9 6.1 6.6.9-4.8 4.6 1.2 6.6-5.9-3.2-5.9 3.2 1.2-6.6-4.8-4.6 6.6-.9z"/></svg></span><span class="ds">An independent agency. Families, seniors and businesses across Texas. 5.0 on Google, 565+ reviews.</span></span>
@@ -495,140 +450,9 @@ fbq("track","PageView");
   </a>
 </main>
 
-<!-- EACH BUSINESS, OPENED FROM THE GRID. Order: the order the family built them, the family last. -->
-<div class="stage" id="stage" role="dialog" aria-modal="true" aria-label="The businesses">
-  <article class="biz" id="biz-tax" aria-labelledby="rt-tax">
-    <div class="bz-ph"><img src="images/offices/etf-sign.webp" alt="The Electronic Tax Filing sign on the Edinburg office" width="787" height="1400" loading="lazy" decoding="async" style="object-position:50% 30%"></div>
-    <div class="bz-tx">
-      <div class="bz-top"><button type="button" class="bz-back" data-close><svg width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M17 6H1M6 1 1 6l5 5"/></svg>Back</button></div>
-      <div class="bz-mid">
-        <div class="bz-yr">2003</div>
-        <h2 id="rt-tax">Electronic Tax Filing</h2>
-        <div class="bz-rule"></div>
-        <p>Tax preparation handled correctly, every year, since 2003. No drama.</p>
-        <p>The tax practice came first. Each business after it was paid for by the one before.</p>
-        <div class="bz-fact"><b>2003</b><span>The family's first business</span></div>
-      </div>
-      <div class="bz-btns"><a class="go" href="https://www.txwideinsurance.com/electronic-tax-filing" target="_blank" rel="noopener">Visit Electronic Tax Filing</a></div>
-      <button type="button" class="peek" data-next="tw"><img src="images/offices/texaswide-sign.webp" alt="" width="1600" height="900" loading="lazy" decoding="async" style="object-position:35% 45%"><span class="pk-tx">Texaswide Insurance<svg class="arr" width="34" height="14" viewBox="0 0 34 14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M0 7h32M26 1l6 6-6 6"/></svg></span></button>
-    </div>
-  </article>
-  <article class="biz" id="biz-tw" aria-labelledby="rt-tw">
-    <div class="bz-ph"><img src="images/offices/texaswide-sign.webp" alt="The Texaswide Insurance sign on the Edinburg office" width="1600" height="900" loading="lazy" decoding="async" style="object-position:35% 45%"></div>
-    <div class="bz-tx">
-      <div class="bz-top"><button type="button" class="bz-back" data-close><svg width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M17 6H1M6 1 1 6l5 5"/></svg>Back</button></div>
-      <div class="bz-mid">
-        <div class="bz-yr">2016</div>
-        <h2 id="rt-tw">Texaswide Insurance</h2>
-        <div class="bz-rule"></div>
-        <p>An independent agency for families, seniors and businesses across Texas.</p>
-        <p>Three offices in the Valley: Edinburg, San Juan and McAllen. The agency became the engine.</p>
-        <div class="bz-fact"><b>5.0</b><span>On Google. 565+ reviews.</span></div>
-      </div>
-      <div class="bz-btns"><a class="go" href="https://www.txwideinsurance.com" target="_blank" rel="noopener">Visit Texaswide Insurance</a></div>
-      <button type="button" class="peek" data-next="ex"><img src="images/about-exclusiva-3563.webp" alt="" width="1200" height="675" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="pk-tx">Exclusiva Homes<svg class="arr" width="34" height="14" viewBox="0 0 34 14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M0 7h32M26 1l6 6-6 6"/></svg></span></button>
-    </div>
-  </article>
-  <article class="biz" id="biz-ex" aria-labelledby="rt-ex">
-    <div class="bz-ph"><img src="images/about-exclusiva-3563.webp" alt="An Exclusiva home on Las Brisas Street at dusk" width="1200" height="675" loading="lazy" decoding="async" style="object-position:50% 50%"></div>
-    <div class="bz-tx">
-      <div class="bz-top"><button type="button" class="bz-back" data-close><svg width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M17 6H1M6 1 1 6l5 5"/></svg>Back</button></div>
-      <div class="bz-mid">
-        <div class="bz-yr">2024</div>
-        <h2 id="rt-ex">Exclusiva Homes</h2>
-        <div class="bz-rule"></div>
-        <p>Homes built to own.</p>
-        <p>Sealed properly. Framed properly. Every assembly closed up by people who were given the time to close it up right.</p>
-        <div class="bz-fact"><b>Edinburg</b><span>Built here. Staying here.</span></div>
-      </div>
-      <div class="bz-btns"><a class="go" href="/exclusiva">See the homes</a></div>
-      <button type="button" class="peek" data-next="plaza"><img src="images/plaza/plaza-01.webp" alt="" width="787" height="1400" loading="lazy" decoding="async" style="object-position:50% 60%"><span class="pk-tx">Alexandra's Plaza<svg class="arr" width="34" height="14" viewBox="0 0 34 14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M0 7h32M26 1l6 6-6 6"/></svg></span></button>
-    </div>
-  </article>
-  <article class="biz" id="biz-plaza" aria-labelledby="rt-plaza">
-    <div class="bz-ph"><img src="images/plaza/plaza-01.webp" alt="Alexandra's Plaza from above" width="787" height="1400" loading="lazy" decoding="async" style="object-position:50% 60%"></div>
-    <div class="bz-tx">
-      <div class="bz-top"><button type="button" class="bz-back" data-close><svg width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M17 6H1M6 1 1 6l5 5"/></svg>Back</button></div>
-      <div class="bz-mid">
-        <div class="bz-yr">Now</div>
-        <h2 id="rt-plaza">Alexandra's Plaza</h2>
-        <div class="bz-rule"></div>
-        <p>Six commercial suites at 1112 W Montecristo, on one of Edinburg's busiest corridors.</p>
-        <p>Five leased before the walls were finished. One suite left, leased direct from the owner.</p>
-        <div class="bz-fact"><b>5 of 6</b><span>Suites leased before the walls were done</span></div>
-      </div>
-      <div class="bz-btns"><a class="go" href="/alexandras-plaza">See the Plaza</a></div>
-      <button type="button" class="peek" data-next="gwin"><img src="images/gwin/gwin-aerial.webp" alt="" width="1600" height="900" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="pk-tx">Alexandra's at Gwin<svg class="arr" width="34" height="14" viewBox="0 0 34 14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M0 7h32M26 1l6 6-6 6"/></svg></span></button>
-    </div>
-  </article>
-  <article class="biz" id="biz-gwin" aria-labelledby="rt-gwin">
-    <div class="bz-ph"><img src="images/gwin/gwin-aerial.webp" alt="The pool and cabin at Alexandra's at Gwin" width="1600" height="900" loading="lazy" decoding="async" style="object-position:50% 50%"></div>
-    <div class="bz-tx">
-      <div class="bz-top"><button type="button" class="bz-back" data-close><svg width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M17 6H1M6 1 1 6l5 5"/></svg>Back</button></div>
-      <div class="bz-mid">
-        <div class="bz-yr">Open</div>
-        <h2 id="rt-gwin">Alexandra's at Gwin</h2>
-        <div class="bz-rule"></div>
-        <p>Event grounds and a private retreat on land the family has held for sixty years.</p>
-        <p>Booked direct with the people who own it.</p>
-        <div class="bz-fact"><b>60</b><span>Years of family land</span></div>
-      </div>
-      <div class="bz-btns"><a class="go" href="/alexandras-at-gwin">See Gwin</a></div>
-      <button type="button" class="peek" data-next="labs"><img src="images/texacuna/home-tile.webp" alt="" width="1600" height="1111" loading="lazy" decoding="async" style="object-position:50% 45%"><span class="pk-tx">TexAcuna Labs<svg class="arr" width="34" height="14" viewBox="0 0 34 14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M0 7h32M26 1l6 6-6 6"/></svg></span></button>
-    </div>
-  </article>
-  <article class="biz" id="biz-labs" aria-labelledby="rt-labs">
-    <div class="bz-ph"><img src="images/texacuna/home-tile.webp" alt="The TexAcuna Labs orb, orange light inside a blue shell" width="1600" height="1111" loading="lazy" decoding="async" style="object-position:50% 45%"></div>
-    <div class="bz-tx">
-      <div class="bz-top"><button type="button" class="bz-back" data-close><svg width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M17 6H1M6 1 1 6l5 5"/></svg>Back</button></div>
-      <div class="bz-mid">
-        <div class="bz-yr">Open</div>
-        <h2 id="rt-labs">TexAcuna Labs</h2>
-        <div class="bz-rule"></div>
-        <p>We help owners put AI to work in their business, one step at a time.</p>
-        <p>We are also building our own tools. Ezra is in testing with our staff. Pegasus is still in the lab.</p>
-        <div class="bz-fact"><b>2</b><span>Tools of our own in the lab</span></div>
-      </div>
-      <div class="bz-btns"><a class="go" href="/texacuna">Visit TexAcuna Labs</a></div>
-      <button type="button" class="peek" data-next="books"><img src="images/bos/cell-books.webp" alt="" width="1600" height="800" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="pk-tx">Books<svg class="arr" width="34" height="14" viewBox="0 0 34 14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M0 7h32M26 1l6 6-6 6"/></svg></span></button>
-    </div>
-  </article>
-  <article class="biz" id="biz-books" aria-labelledby="rt-books">
-    <div class="bz-ph"><img src="images/bos/cell-books.webp" alt="A lit path through tall trees" width="1600" height="800" loading="lazy" decoding="async" style="object-position:50% 50%"></div>
-    <div class="bz-tx">
-      <div class="bz-top"><button type="button" class="bz-back" data-close><svg width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M17 6H1M6 1 1 6l5 5"/></svg>Back</button></div>
-      <div class="bz-mid">
-        <div class="bz-yr">On Amazon</div>
-        <h2 id="rt-books">Books</h2>
-        <div class="bz-rule"></div>
-        <p>The Beast Never Loses: The Bitcoin Awakening.</p>
-        <p>Written by Trebor Acuña.</p>
-        <div class="bz-fact"><b>Out now</b><span>On Amazon</span></div>
-      </div>
-      <div class="bz-btns"><a class="go" href="https://www.amazon.com/dp/B0GXC5KZKX" target="_blank" rel="noopener noreferrer">See it on Amazon</a></div>
-      <button type="button" class="peek" data-next="story"><img src="images/acuna-founders.jpg" alt="" width="1079" height="1861" loading="lazy" decoding="async" style="object-position:50% 0"><span class="pk-tx">Our Story<svg class="arr" width="34" height="14" viewBox="0 0 34 14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M0 7h32M26 1l6 6-6 6"/></svg></span></button>
-    </div>
-  </article>
-  <article class="biz" id="biz-story" aria-labelledby="rt-story">
-    <div class="bz-ph"><img src="images/acuna-founders.jpg" alt="Robert and Leticia Acuña, Edinburg, Texas" width="1079" height="1861" loading="lazy" decoding="async" style="object-position:50% 0"></div>
-    <div class="bz-tx">
-      <div class="bz-top"><button type="button" class="bz-back" data-close><svg width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M17 6H1M6 1 1 6l5 5"/></svg>Back</button></div>
-      <div class="bz-mid">
-        <div class="bz-yr">The Family</div>
-        <h2 id="rt-story">Our Story</h2>
-        <div class="bz-rule"></div>
-        <p>Robert and Leticia Acuña, co-founders. One family stands behind all five. They file the return. They insure what you own. They build the house you raise your family in. They build the plaza where you open your first business. They write the software that runs it.</p>
-        <p class="bz-q">Each one paid for the next. The tax practice came first. The agency became the engine. The engine built the homes. The homes fund the plaza.</p>
-        <div class="bz-fact"><b id="years-num">23</b><span>Years in the Valley. Since 2003.</span></div>
-      </div>
-      <div class="bz-btns"><a class="go" href="/about">Read the whole story</a><a class="nx" href="tel:+19563810055">Call (956) 381-0055</a></div>
-    </div>
-  </article>
-</div>
-
 <!-- PHONE: the next business -->
 <div class="ahead">
-  <button type="button" id="ahead-btn"><img id="ahead-img" src="images/offices/etf-sign.webp" alt="" width="84" height="58"><span id="ahead-name">Electronic Tax Filing</span><svg class="arr" width="34" height="14" viewBox="0 0 34 14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M0 7h32M26 1l6 6-6 6"/></svg></button>
+  <a id="ahead-go" href="https://www.txwideinsurance.com/electronic-tax-filing"><img id="ahead-img" src="images/offices/etf-sign.webp" alt="" width="84" height="58"><span id="ahead-name">Electronic Tax Filing</span><svg class="arr" width="34" height="14" viewBox="0 0 34 14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M0 7h32M26 1l6 6-6 6"/></svg></a>
   <a id="ahead-call" href="tel:+19563810055" hidden>Call (956) 381-0055</a>
 </div>
 
@@ -656,49 +480,51 @@ function toggleMobileMenu(){
 }
 (function(){
   var ORDER=['tax','tw','ex','plaza','gwin','labs','books','story'];
-  var grid=document.getElementById('main'),stage=document.getElementById('stage');
-  if(!grid||!stage){document.documentElement.className=document.documentElement.className.replace('js','');return;}
-  var tiles={},biz={},names={},ok=true;
+  var grid=document.getElementById('main');
+  if(!grid){document.documentElement.className=document.documentElement.className.replace('js','');return;}
+  var tiles={},names={},ok=true;
   ORDER.forEach(function(id){
     tiles[id]=grid.querySelector('[data-biz="'+id+'"]');
-    biz[id]=document.getElementById('biz-'+id);
-    if(!tiles[id]||!biz[id]){ok=false;return;}
+    if(!tiles[id]){ok=false;return;}
     var n=tiles[id].querySelector('.nm');names[id]=n?n.textContent:id;
   });
   if(!ok){grid.classList.add('quick');return;}
   var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Every photo is a plain link straight to that business. Nothing opens in between, and nothing on the page counts.
+     The page only remembers which ones were visited, so the light can rest on the others. */
   var KEY='acuna_seen',seen={};
-  try{JSON.parse(sessionStorage.getItem(KEY)||'[]').forEach(function(id){if(tiles[id])seen[id]=true;});}catch(e){}
-  function save(){try{sessionStorage.setItem(KEY,JSON.stringify(ORDER.filter(function(id){return !!seen[id];})));}catch(e){}}
-
-  /* years since 2003, computed so it never goes stale */
-  var yEl=document.getElementById('years-num');
-  if(yEl){yEl.textContent=String(new Date().getFullYear()-2003);}
-
-  /* Nothing on the page counts or keeps score. The page only remembers what was opened, so the light can rest on what was not. */
-  var ahead=document.getElementById('ahead-btn'),aheadImg=document.getElementById('ahead-img'),aheadName=document.getElementById('ahead-name'),aheadCall=document.getElementById('ahead-call');
+  function load(){
+    try{JSON.parse(sessionStorage.getItem(KEY)||'[]').forEach(function(id){if(tiles[id])seen[id]=true;});}catch(e){}
+  }
+  load();
+  function went(id){
+    seen[id]=true;
+    try{sessionStorage.setItem(KEY,JSON.stringify(ORDER.filter(function(k){return !!seen[k];})));}catch(e){}
+  }
+  var go=document.getElementById('ahead-go'),goImg=document.getElementById('ahead-img'),goName=document.getElementById('ahead-name'),call=document.getElementById('ahead-call');
   function nextUp(){for(var i=0;i<ORDER.length;i++){if(!seen[ORDER[i]])return ORDER[i];}return null;}
   function paint(){
     var n=nextUp();
-    if(ahead&&aheadCall){
-      ahead.hidden=!n;aheadCall.hidden=!!n;
-      if(n){
-        var im=tiles[n].querySelector('img');
-        aheadName.textContent=names[n];
-        aheadImg.src=im.getAttribute('src');aheadImg.style.objectPosition=im.style.objectPosition;
-      }
+    if(!go||!call)return;
+    go.hidden=!n;call.hidden=!!n;
+    if(n){
+      var im=tiles[n].querySelector('img');
+      goName.textContent=names[n];
+      go.setAttribute('href',tiles[n].getAttribute('href'));go.setAttribute('data-to',n);
+      goImg.src=im.getAttribute('src');goImg.style.objectPosition=im.style.objectPosition;
     }
   }
   paint();
 
   /* the light: rests on one business at a time, in the order the family built them, then moves to the next */
-  var cur=null,live=null,held=false,timer=0;
+  var live=null,held=false,timer=0;
   function light(id){
     live=id;
     ORDER.forEach(function(k){tiles[k].classList.toggle('live',k===id);});
   }
   function pass(){
-    if(held||cur!==null||document.hidden)return;
+    if(held||document.hidden)return;
     var left=ORDER.filter(function(k){return !seen[k];});
     if(!left.length)left=ORDER;
     var i=ORDER.indexOf(live),n=null;
@@ -713,99 +539,16 @@ function toggleMobileMenu(){
   }
   grid.addEventListener('mouseover',function(){held=true;light(null);});
   grid.addEventListener('mouseleave',function(){if(held){held=false;light(nextUp()||ORDER[0]);}});
+  ORDER.forEach(function(id){tiles[id].addEventListener('click',function(){went(id);});});
+  if(go)go.addEventListener('click',function(){went(go.getAttribute('data-to'));});
+  /* coming back with the Back button: the page may be the one that was left, so it catches up */
+  window.addEventListener('pageshow',function(e){if(e.persisted){load();paint();held=false;if(timer)light(nextUp()||ORDER[0]);}});
 
   /* the opening */
   var quick=false;
   try{quick=sessionStorage.getItem('acuna_open')==='1';sessionStorage.setItem('acuna_open','1');}catch(e){}
   if(reduce||quick){grid.classList.add('quick');setTimeout(start,reduce?0:500);}
   else{grid.classList.add('lit');setTimeout(start,5800);}
-
-  /* opening a business */
-  function hashId(){var h=(location.hash||'').replace('#','');return tiles[h]?h:null;}
-  function show(id){
-    var was=cur;
-    ORDER.forEach(function(k){biz[k].classList.toggle('cur',k===id);biz[k].classList.toggle('was',k===was&&was!==id);});
-    cur=id;seen[id]=true;save();paint();
-    biz[id].scrollTop=0;
-    var tx=biz[id].querySelector('.bz-tx');if(tx)tx.scrollTop=0;
-    var b=biz[id].querySelector('.bz-back');
-    if(b){try{b.focus({preventScroll:true});}catch(e){b.focus();}}
-  }
-  /* it grows out of whatever was touched: a photo in the grid, or the next one waiting at the edge */
-  function grow(id,r){
-    var el=biz[id];
-    el.style.transition='none';el.style.clipPath='';
-    if(reduce||!r)return;
-    var W=window.innerWidth,H=window.innerHeight;
-    el.style.clipPath='inset('+Math.max(0,r.top)+'px '+Math.max(0,W-r.right)+'px '+Math.max(0,H-r.bottom)+'px '+Math.max(0,r.left)+'px)';
-    el.getBoundingClientRect();
-    el.style.transition='clip-path .7s cubic-bezier(.2,.7,.2,1)';
-    el.style.clipPath='inset(0px 0px 0px 0px)';
-  }
-  function openBiz(id,push,from){
-    var wasOpen=cur!==null;
-    if(cur===id)return;
-    var r=from?from.getBoundingClientRect():(wasOpen?null:tiles[id].getBoundingClientRect());
-    stage.classList.add('open');
-    document.body.style.overflow='hidden';
-    show(id);grow(id,r);
-    if(push!==false){
-      try{
-        if(wasOpen)history.replaceState({biz:id},'','#'+id);
-        else history.pushState({biz:id},'','#'+id);
-      }catch(e){}
-    }
-  }
-  function closeNow(){
-    var id=cur;cur=null;
-    stage.classList.remove('open');
-    ORDER.forEach(function(k){biz[k].classList.remove('cur','was');biz[k].style.transition='none';biz[k].style.clipPath='';});
-    document.body.style.overflow='';
-    if(id&&tiles[id]){try{tiles[id].focus({preventScroll:true});}catch(e){tiles[id].focus();}}
-    held=false;light(nextUp()||ORDER[0]);
-  }
-  function closeBiz(){
-    if(history.state&&history.state.biz){history.back();}
-    else{closeNow();try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}}
-  }
-  ORDER.forEach(function(id){
-    tiles[id].addEventListener('click',function(e){
-      if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button)return;
-      e.preventDefault();openBiz(id);
-    });
-  });
-  stage.addEventListener('click',function(e){
-    var el=e.target;
-    while(el&&el!==stage){
-      if(el.hasAttribute&&el.hasAttribute('data-close')){e.preventDefault();closeBiz();return;}
-      if(el.hasAttribute&&el.hasAttribute('data-next')){e.preventDefault();openBiz(el.getAttribute('data-next'),true,el);return;}
-      if(el.classList&&el.classList.contains('bz-ph')&&cur){var go=biz[cur].querySelector('.go');if(go)go.click();return;}
-      el=el.parentNode;
-    }
-  });
-  window.addEventListener('popstate',function(){
-    var id=hashId();
-    if(id){openBiz(id,false);}else if(cur!==null){closeNow();}
-  });
-  document.addEventListener('keydown',function(e){
-    if(cur===null)return;
-    if(e.key==='Escape'||e.key==='Esc'){e.preventDefault();closeBiz();return;}
-    if(e.key==='Tab'){
-      var f=[].slice.call(biz[cur].querySelectorAll('a[href],button'));
-      if(!f.length)return;
-      var first=f[0],last=f[f.length-1],a=document.activeElement;
-      if(e.shiftKey&&(a===first||!biz[cur].contains(a))){e.preventDefault();last.focus();}
-      else if(!e.shiftKey&&(a===last||!biz[cur].contains(a))){e.preventDefault();first.focus();}
-    }
-  });
-  if(ahead){ahead.addEventListener('click',function(){var n=nextUp();if(n)openBiz(n,true,ahead);});}
-  /* a link straight to one business, like /#tw */
-  var first=hashId();
-  if(first){
-    try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}
-    grid.classList.remove('lit');grid.classList.add('quick');
-    openBiz(first);
-  }
 
   /* phone: the tile in the middle of the screen wakes up as you scroll */
   var list=[].slice.call(grid.querySelectorAll('.t'));
