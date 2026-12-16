@@ -7,19 +7,21 @@
 <title>The Acuña Organizations | Edinburg, TX</title>
 <link rel="canonical" href="https://acunargv.com/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0F2341">
+<link rel="preload" as="image" href="/images/mark/lion-disc.svg" type="image/svg+xml">
 <meta name="description" content="Established in Edinburg, Texas in 2003. Five enterprises spanning insurance, tax, homebuilding, commercial development, and the software that governs them.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="The Acuña Organizations | Edinburg, TX">
 <meta property="og:description" content="Established in Edinburg, Texas in 2003. Five enterprises spanning insurance, tax, homebuilding, commercial development, and the software that governs them.">
-<meta property="og:image" content="https://acunargv.com/images/og-acuna.jpg">
+<meta property="og:image" content="https://acunargv.com/images/og-acuna-v2.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://acunargv.com/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://acunargv.com/images/og-acuna.jpg">
+<meta name="twitter:image" content="https://acunargv.com/images/og-acuna-v2.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -27,8 +29,8 @@
   "@id": "https://acunargv.com/#acuna",
   "name": "The Acuña Organizations",
   "url": "https://acunargv.com/",
-  "logo": "https://acunargv.com/images/og-acuna.jpg",
-  "image": "https://acunargv.com/images/og-acuna.jpg",
+  "logo": "https://acunargv.com/images/mark/lion-512.png",
+  "image": "https://acunargv.com/images/og-acuna-v2.jpg",
   "telephone": "+1-956-381-0055",
   "priceRange": "$$",
   "address": {
@@ -93,217 +95,208 @@
 }
 </script>
 <style>
-:root{--gold:#E8C97A;--gold-ink:#836318;--ink:#0a0a0a;--paper:#f4f4f6;--line:#dcdcde;--bar:84px;}
+:root{--navy:#0F2341;--deep:#0A1A33;--gold:#C9A24A;--lite:#E8C97A;--cream:#F5EBD0;--bar:100px;}
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
-html{scroll-behavior:smooth;}
-body{background:#fff;color:var(--ink);font-family:'Montserrat','Helvetica Neue',Arial,sans-serif;font-weight:500;overflow-x:hidden;-webkit-font-smoothing:antialiased;}
+html{scroll-behavior:smooth;background:var(--navy);}
+body{background:var(--navy);color:var(--cream);font-family:'Montserrat','Helvetica Neue',Arial,sans-serif;font-weight:500;overflow-x:hidden;-webkit-font-smoothing:antialiased;}
 a{color:inherit;text-decoration:none;}
 button{font:inherit;color:inherit;}
 img{display:block;}
 [hidden]{display:none!important;}
 
 /* TOP BAR */
-.bar{position:relative;z-index:40;height:var(--bar);display:grid;grid-template-columns:minmax(0,1fr) 250px minmax(0,1fr);background:linear-gradient(rgba(255,255,255,.4),rgba(255,255,255,.4)),url("images/lobby/wall.jpg") center 48%/100% auto no-repeat var(--paper);border-bottom:1px solid var(--line);}
-.bar-side{display:flex;flex-direction:column;padding:0 28px;min-width:0;}
-.bar-util{height:30px;display:flex;align-items:center;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#3d3a33;white-space:nowrap;}
-.bar-side.right .bar-util{justify-content:flex-end;}
-.bar-nav{flex:1;display:flex;align-items:stretch;justify-content:space-between;gap:16px;}
+.bar{position:relative;z-index:40;height:var(--bar);display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:stretch;gap:30px;padding:0 30px;background:var(--navy);border-bottom:2px solid var(--gold);}
+.bar-nav{height:100%;display:flex;align-items:stretch;justify-content:space-between;gap:14px;min-width:0;}
 .nv{display:flex;align-items:center;}
-.nl{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#141414;white-space:nowrap;transition:color .25s;}
-.nl:hover,.nv:hover>.nl,.nv:focus-within>.nl{color:var(--gold-ink);}
-.nl.call{background:var(--ink);color:#fff;padding:11px 14px;letter-spacing:.12em;transition:background .25s;}
-.nl.call:hover,.nv:hover>.nl.call{background:#2c2c2c;color:#fff;}
-.brand{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:#000;color:#fff;}
-.brand img{height:20px;width:auto;}
-.brand h1{font-family:'Cormorant Garamond',Georgia,serif;font-size:26px;font-weight:600;letter-spacing:.34em;padding-left:.34em;line-height:1;text-transform:uppercase;}
-.brand span{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);white-space:nowrap;}
-.pn{display:none;position:absolute;top:100%;width:660px;background:#fff;color:#141414;padding:30px 32px;box-shadow:0 24px 60px rgba(0,0,0,.35);border-top:1px solid var(--line);text-align:left;}
+.nl{font-size:12.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--cream);white-space:nowrap;padding:12px 0;transition:color .25s,background .25s;}
+.nl:hover,.nv:hover>.nl,.nv:focus-within>.nl{color:var(--lite);}
+.nl.call{background:var(--lite);color:var(--navy);padding:12px 15px;}
+.nl.call:hover,.nv:hover>.nl.call,.nv:focus-within>.nl.call{background:#fff;color:var(--navy);}
+.brand{display:flex;align-items:center;gap:16px;}
+.brand .lion{width:82px;height:82px;}
+.brand .word{width:150px;height:auto;}
+.brand .word.on{animation:fade .5s ease both;}
+.pn{display:none;position:absolute;top:100%;width:660px;background:var(--navy);color:var(--cream);padding:30px 32px;box-shadow:0 24px 60px rgba(4,12,26,.6);border:1px solid var(--gold);border-top:2px solid var(--gold);text-align:left;}
 .bar-side.left .pn{left:0;}
 .bar-side.right .pn{right:0;}
 .nv:hover .pn,.nv:focus-within .pn{display:block;}
 .pn-in{display:flex;gap:32px;}
 .pn-cols{flex:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;}
-.pn h3{font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;padding-bottom:9px;border-bottom:1px solid var(--gold);margin-bottom:10px;}
-.pn a,.pn p{display:block;font-size:14px;line-height:1.5;padding:5px 0;color:#1c1c1c;}
-.pn a{font-weight:700;transition:color .25s;}
-.pn a:hover{color:var(--gold-ink);}
-.pn-ph{position:relative;flex:0 0 230px;height:270px;overflow:hidden;background:#0b0b0b;}
+.pn h3{font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--lite);padding-bottom:9px;border-bottom:1px solid var(--gold);margin-bottom:10px;}
+.pn a,.pn p{display:block;font-size:14px;line-height:1.5;padding:5px 0;color:var(--cream);}
+.pn a{font-weight:700;color:#fff;transition:color .25s;}
+.pn a:hover{color:var(--lite);}
+.pn-ph{position:relative;flex:0 0 230px;height:270px;overflow:hidden;background:var(--deep);}
 .pn-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
-.bar-m{display:none;align-items:center;gap:10px;padding-right:16px;}
-.bar-m a{display:flex;align-items:center;justify-content:center;width:46px;height:46px;background:var(--ink);color:#fff;}
-#mob-btn{display:flex;flex-direction:column;justify-content:center;gap:5px;width:46px;height:46px;background:rgba(255,255,255,.6);border:1px solid var(--ink);cursor:pointer;padding:0 11px;}
-#mob-btn span{display:block;height:2px;background:var(--ink);}
-#mob-menu{display:none;position:fixed;inset:0;z-index:99;flex-direction:column;align-items:center;justify-content:center;gap:24px;background:linear-gradient(rgba(255,255,255,.55),rgba(255,255,255,.55)),url("images/lobby/wall.jpg") center/cover no-repeat var(--paper);}
-#mob-menu a{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.8rem;font-weight:600;letter-spacing:.06em;color:var(--ink);}
-#mob-menu a.mm-call{font-family:'Montserrat',sans-serif;font-size:13px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;background:var(--ink);color:#fff;padding:16px 30px;margin-top:8px;}
-#mob-menu .mm-close{position:absolute;top:11px;right:16px;width:46px;height:46px;background:rgba(255,255,255,.6);border:1px solid var(--ink);font-size:18px;cursor:pointer;}
+.bar-m{display:none;align-items:center;gap:8px;}
+.bar-m a,#mob-btn{display:flex;align-items:center;justify-content:center;width:46px;height:46px;background:none;border:1px solid var(--gold);color:var(--lite);}
+#mob-btn{flex-direction:column;gap:5px;cursor:pointer;padding:0 11px;}
+#mob-btn span{display:block;width:100%;height:2px;background:var(--lite);}
+#mob-menu{display:none;position:fixed;inset:0;z-index:99;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:radial-gradient(circle at 50% 30%,#17335E 0%,var(--navy) 60%);}
+#mob-menu a{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.8rem;font-weight:600;letter-spacing:.06em;color:#fff;}
+#mob-menu a.mm-call{font-family:'Montserrat',sans-serif;font-size:13px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;background:var(--lite);color:var(--navy);padding:16px 30px;margin-top:8px;}
+#mob-menu .mm-close{position:absolute;top:15px;right:14px;width:46px;height:46px;background:none;border:1px solid var(--gold);color:var(--lite);font-size:18px;cursor:pointer;}
 
-/* THE GRID */
-.grid{position:relative;height:calc(100vh - var(--bar));min-height:600px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:repeat(6,minmax(0,1fr));background:#0b0b0b;}
+/* THE GRID, gold lines between the photos */
+.grid{position:relative;height:calc(100vh - var(--bar));height:calc(100svh - var(--bar));min-height:600px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:repeat(6,minmax(0,1fr));gap:2px;background:var(--gold);}
 .grid:focus{outline:none;}
-.t{position:relative;overflow:hidden;display:block;min-width:0;min-height:0;background:#0b0b0b;color:#fff;text-align:center;cursor:pointer;}
-.t-tax{grid-column:1/span 2;grid-row:1/span 4;}
-.t-plaza{grid-column:3/span 2;grid-row:1/span 4;}
-.t-story{grid-column:5/span 4;grid-row:1/span 4;}
-.t-tw{grid-column:9/span 4;grid-row:1/span 2;}
-.t-books{grid-column:9/span 2;grid-row:3/span 4;}
-.t-labs{grid-column:11/span 2;grid-row:3/span 4;}
-.t-ex{grid-column:1/span 4;grid-row:5/span 2;}
-.t-gwin{grid-column:5/span 4;grid-row:5/span 2;}
-.t:focus-visible{outline:2px solid var(--gold);outline-offset:-4px;box-shadow:none;}
+.t{position:relative;overflow:hidden;display:block;min-width:0;min-height:0;background:var(--navy);color:#fff;text-align:center;cursor:pointer;}
+.t-tax{grid-area:1/1/5/3;}
+.t-plaza{grid-area:1/3/5/5;}
+.t-story{grid-area:1/5/5/9;}
+.t-tw{grid-area:1/9/3/13;}
+.t-books{grid-area:3/9/7/11;}
+.t-labs{grid-area:3/11/7/13;}
+.t-ex{grid-area:5/1/7/5;}
+.t-gwin{grid-area:5/5/7/9;}
 .ph{position:absolute;inset:0;}
-.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:filter .5s ease,transform 1.2s ease;}
-.sh{position:absolute;inset:0;background:rgba(0,0,0,.4);transition:background .45s ease;}
-.t-story .sh{background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(0,0,0,.66) 100%);}
-.lb{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px;gap:9px;text-shadow:0 1px 10px rgba(0,0,0,.75);}
-.t-story .lb{justify-content:flex-end;padding-bottom:34px;}
-.t-tax .lb,.t-plaza .lb{justify-content:flex-start;padding-top:9vh;}
-.t-tw .lb{justify-content:flex-end;padding-bottom:14px;}
-.yr{font-size:clamp(12px,.82vw,16px);font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);}
-.gr{display:block;width:34px;height:1px;background:var(--gold);transition:transform .9s cubic-bezier(.2,.7,.2,1);}
-.nm{font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(18px,1.45vw,32px);font-weight:600;letter-spacing:.14em;text-transform:uppercase;line-height:1.15;}
-.t-tw .nm,.t-ex .nm,.t-gwin .nm{font-size:clamp(22px,1.8vw,40px);}
-.t-story .nm{font-size:clamp(30px,2.4vw,54px);}
-.ds{display:block;max-height:0;opacity:0;overflow:hidden;font-size:clamp(13px,.9vw,18px);font-weight:500;line-height:1.6;max-width:22em;color:#f4eee0;transition:opacity .45s ease,max-height .45s ease;}
-.em{display:flex;align-items:center;justify-content:center;height:0;opacity:0;color:var(--gold);transition:height .45s ease,opacity .45s ease;}
-.em svg{display:block;height:38px;width:auto;overflow:visible;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 6px rgba(0,0,0,.7));}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s cubic-bezier(.2,.7,.2,1);}
+.sh{position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,35,65,.06) 30%,rgba(12,28,54,.9) 100%);}
+.sh::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,35,65,.3) 0%,rgba(12,28,54,.94) 88%);opacity:0;transition:opacity .45s ease;}
+.lb{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;gap:7px;padding:18px 16px 22px;}
+.yr{font-size:clamp(12.5px,.8vw,16px);font-weight:700;letter-spacing:.24em;padding-left:.24em;text-transform:uppercase;color:var(--lite);}
+.nm{font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(22px,1.75vw,42px);font-weight:600;letter-spacing:.03em;line-height:1.08;}
+.t-story .nm{font-size:clamp(34px,3vw,66px);}
+.ds{display:block;max-height:0;opacity:0;overflow:hidden;font-size:clamp(14px,.92vw,18px);line-height:1.5;max-width:24em;color:var(--cream);transition:opacity .4s ease,max-height .5s ease;}
+.em{display:flex;align-items:center;justify-content:center;height:0;opacity:0;color:var(--lite);transition:height .45s ease,opacity .45s ease;}
+.em svg{display:block;height:34px;width:auto;overflow:visible;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 6px rgba(10,26,51,.8));}
 .em .dr{stroke-dasharray:1;stroke-dashoffset:1;}
 .em .fl{fill:currentColor;stroke:none;opacity:0;}
-/* one business at a time comes alive: the photo moves in, light crosses it, its own small drawing plays */
-.t.live .em{height:44px;opacity:1;}
-.t.live .sh{background:rgba(0,0,0,.2);}
-.t-story.live .sh{background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.6) 100%);}
+/* one business at a time comes alive: gold frame, the photo moves in, light crosses it, its own small drawing plays */
+.t::after{content:"";position:absolute;inset:0;border:2px solid var(--lite);opacity:0;transition:opacity .45s ease;pointer-events:none;}
+.t.live::after{opacity:1;}
+.t.live .em{height:38px;opacity:1;}
 .t.live .ph img{animation:drift 7s ease-out both;}
-.t.live::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 38%,rgba(255,236,190,.34) 50%,transparent 62%);transform:translateX(-110%);animation:sweep 3.4s ease-in-out .3s 2;}
-.t.live .gr{transform:scaleX(2.4);}
-.t.live .em .dr,.t.live .em .fl,.t.on .em .dr,.t.on .em .fl{animation-duration:1.3s;animation-timing-function:ease;animation-fill-mode:both;animation-delay:var(--k,0s);}
-.t.live .em .dr,.t.on .em .dr{animation-name:draw;}
-.t.live .em .fl,.t.on .em .fl{animation-name:fill;}
+.t.live .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 38%,rgba(255,236,190,.3) 50%,transparent 62%);transform:translateX(-110%);animation:sweep 3.4s ease-in-out .3s 2;}
+.t.live .em .dr,.t.live .em .fl{animation-duration:1.3s;animation-timing-function:ease;animation-fill-mode:both;animation-delay:var(--k,0s);}
+.t.live .em .dr{animation-name:draw;}
+.t.live .em .fl{animation-name:fill;}
+.t:focus-visible{outline:2px solid var(--lite);outline-offset:-4px;box-shadow:none;}
+.t:focus-visible .ds{max-height:9em;opacity:1;}
+.t:focus-visible .sh::after{opacity:1;}
 @media (hover:hover){
-  .t:hover .ph img,.t:focus-visible .ph img{filter:blur(7px) brightness(.3);transform:scale(1.05);}
-  .t:hover .ds,.t:focus-visible .ds{max-height:14em;opacity:1;}
-  .t:hover .em,.t:focus-visible .em{height:44px;opacity:1;}
-  .t:hover .gr,.t:focus-visible .gr{transform:scaleX(2.4);}
-  .t:hover .em .dr,.t:focus-visible .em .dr{animation:draw 1.3s ease var(--k,0s) both;}
-  .t:hover .em .fl,.t:focus-visible .em .fl{animation:fill 1.3s ease var(--k,0s) both;}
+  .t:hover .ph img{transform:scale(1.07);}
+  .t:hover::after,.t:hover .sh::after{opacity:1;}
+  .t:hover .ds{max-height:9em;opacity:1;}
 }
-/* the opening: tiles light in the order the family built them */
-.js .grid .ph{opacity:.1;filter:grayscale(1);}
-.js .grid .gr{width:0;}
-.js .grid.lit .ph{animation:lit 1.2s ease var(--d,0s) both;}
-.js .grid.lit .gr{animation:gr .9s ease var(--d,0s) both;}
-.js .grid.quick .ph{animation:none;opacity:1;filter:none;}
-.js .grid.quick .gr{animation:none;width:34px;}
-/* a gold frame passes from tile to tile as each one lights */
-.js .grid.lit .t::before{content:"";position:absolute;inset:0;z-index:2;border:2px solid var(--gold);opacity:0;pointer-events:none;animation:flash 1.4s ease var(--d,0s) both;}
-@keyframes lit{from{opacity:.1;filter:grayscale(1);}to{opacity:1;filter:none;}}
-@keyframes gr{from{width:0;}to{width:34px;}}
-@keyframes flash{0%{opacity:0;}22%{opacity:1;}100%{opacity:0;}}
-@keyframes drift{from{transform:scale(1);}to{transform:scale(1.09);}}
+@keyframes drift{from{transform:scale(1);}to{transform:scale(1.08);}}
 @keyframes sweep{0%{transform:translateX(-110%);}55%,100%{transform:translateX(110%);}}
 @keyframes draw{from{stroke-dashoffset:1;}to{stroke-dashoffset:0;}}
-@keyframes fill{0%{opacity:0;}45%{opacity:1;}100%{opacity:1;}}
+@keyframes fill{0%{opacity:0;}45%,100%{opacity:1;}}
 @keyframes nudge{0%,55%,100%{transform:none;}75%{transform:translateX(9px);}}
-@keyframes up{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
-
+@keyframes fade{from{opacity:0;}to{opacity:1;}}
 .arr{flex:none;animation:nudge 2.6s ease-in-out infinite;}
 
 /* PHONE: the next business, one thumb away */
 .ahead{display:none;position:fixed;left:0;right:0;bottom:0;z-index:30;height:58px;}
-.ahead a{flex:1;min-width:0;display:flex;align-items:center;gap:14px;border:0;background:var(--gold);color:#070707;font-size:13px;font-weight:700;letter-spacing:.06em;cursor:pointer;padding:0 20px 0 0;text-align:left;}
+.ahead a{flex:1;min-width:0;display:flex;align-items:center;gap:14px;background:var(--lite);color:var(--navy);font-size:14px;font-weight:700;letter-spacing:.04em;padding:0 20px 0 0;text-align:left;}
 #ahead-call{justify-content:center;padding:0 12px;}
 .ahead img{flex:none;width:84px;height:58px;object-fit:cover;}
 .ahead span{flex:1;min-width:0;}
 
 /* FOOTER, one slim line */
-.site-footer{background:#fff;border-top:1px solid var(--line);padding:22px 28px;color:#3d3a33;}
+.site-footer{background:var(--navy);border-top:2px solid var(--gold);padding:22px 30px;color:var(--cream);}
 .site-footer .sf-inner{max-width:1500px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 28px;}
-.site-footer .sf-biz{font-size:12.8px;font-weight:600;letter-spacing:.08em;line-height:1.7;color:#3d3a33;}
-.site-footer .sf-biz a{font-weight:700;color:#141414;}
+.site-footer .sf-biz{font-size:12.8px;font-weight:600;letter-spacing:.06em;line-height:1.7;}
+.site-footer .sf-biz a{font-weight:700;color:var(--lite);}
 .site-footer .sf-links{display:flex;flex-wrap:wrap;gap:8px 22px;}
-.site-footer .sf-links a{font-size:12.8px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#141414;transition:color .25s;}
-.site-footer .sf-links a:hover,.site-footer .sf-biz a:hover{color:var(--gold-ink);}
-.site-footer .sf-copy{font-size:12.8px;font-weight:600;letter-spacing:.1em;color:#5c574c;}
+.site-footer .sf-links a{font-size:12.8px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;transition:color .25s;}
+.site-footer .sf-links a:hover,.site-footer .sf-biz a:hover{color:#fff;}
+.site-footer .sf-copy{font-size:12.8px;font-weight:600;letter-spacing:.06em;color:#C9C3B2;}
 
-@media (min-width:1900px){:root{--bar:100px;}.nl{font-size:14px;}.bar-util{font-size:13px;height:36px;}.brand h1{font-size:32px;}.brand img{height:24px;}}
-@media (max-width:1499px){
-  .bar{grid-template-columns:minmax(0,1fr) 220px minmax(0,1fr);}
-  .bar-side{padding:0 20px;}
-  .nl{letter-spacing:.08em;}
-  .nl.call{padding:10px 10px;letter-spacing:.06em;}
-  .brand span{letter-spacing:.07em;}
-  .bar-util{letter-spacing:.1em;}
-  .xh{display:none;}
+@media (min-width:1700px){.nl{font-size:14px;letter-spacing:.08em;}}
+@media (max-width:1399px){
+  .bar{gap:20px;padding:0 16px;}
+  .brand{gap:13px;}
+  .brand .lion{width:74px;height:74px;}
+  .brand .word{width:118px;}
 }
 @media (max-width:1239px){
-  :root{--bar:68px;}
-  .bar{grid-template-columns:minmax(0,1fr) auto;}
+  :root{--bar:84px;}
+  .bar{grid-template-columns:minmax(0,1fr) auto;align-items:center;padding:0 16px;}
   .bar-side{display:none;}
-  .brand{order:-1;align-items:flex-start;background:none;color:var(--ink);padding:0 20px;gap:5px;}
-  .brand img{display:none;}
-  .brand h1{font-size:24px;letter-spacing:.3em;padding-left:0;}
-  .brand span{color:var(--gold-ink);}
+  .brand{justify-self:start;gap:13px;}
+  .brand .lion{width:66px;height:66px;}
+  .brand .word{width:124px;}
   .bar-m{display:flex;}
-  .nm{letter-spacing:.1em;}
-}
-@media (min-width:1001px){
-  .t-tw .em{order:-1;}
-  .t-tw .em svg{height:22px;}
-  .t-tw.live .em,.t-tw:hover .em,.t-tw:focus-visible .em{height:22px;}
-  .t-tw.live .yr{display:none;}
 }
 @media (max-width:1000px){
-  .grid{height:auto;min-height:0;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;grid-auto-rows:250px;}
-  .grid .t{grid-column:auto;grid-row:auto;}
+  .grid{height:auto;min-height:0;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;grid-auto-rows:clamp(152px,30vw,270px);}
+  .grid .t{grid-area:auto;}
   .grid .t-story{grid-column:1/-1;grid-row:span 2;}
-  .grid .t-books{grid-column:1/-1;}
-  .t-tax .lb,.t-plaza .lb,.t-tw .lb{justify-content:center;padding:18px;}
-  .nm,.t-tw .nm,.t-ex .nm,.t-gwin .nm{font-size:24px;letter-spacing:.14em;}
-  .t-story .nm{font-size:32px;}
+  .grid .t-tw,.grid .t-labs,.grid .t-books{grid-column:1/-1;}
+  .t-story{order:0;}.t-tax{order:1;}.t-plaza{order:2;}.t-tw{order:3;}.t-ex{order:4;}.t-gwin{order:5;}.t-labs{order:6;}.t-books{order:7;}
+  .t-tax .ph img{object-position:50% 64%!important;}
+  .t-tw .ph img{object-position:40% 20%!important;}
+  .t-tw .em,.t-tax .em{display:none;}
+  .t-tw .lb{padding-bottom:12px;gap:2px;}
+  .nm{font-size:clamp(22px,3.4vw,32px);}
+  .t-story .nm{font-size:clamp(34px,5vw,48px);}
 }
-@media (max-width:640px){
+@media (min-width:701px) and (max-width:1000px){.t-tw .lb{align-items:flex-end;padding-right:22px;}}
+@media (max-width:700px){
+  :root{--bar:76px;}
   body{padding-bottom:58px;}
-  .grid{grid-template-columns:minmax(0,1fr);grid-auto-rows:auto;}
-  .grid .t{height:200px;border-bottom:1px solid #070707;}
-  .grid .t-story{height:380px;grid-column:auto;grid-row:auto;}
-  .grid .t-books{grid-column:auto;}
-  .lb,.t-tax .lb,.t-plaza .lb,.t-tw .lb{padding:12px 28px;gap:7px;}
-  .t-story .lb{padding-bottom:22px;}
-  .sh{background:rgba(0,0,0,.64);}
-  .t-story .sh{background:linear-gradient(180deg,rgba(0,0,0,.2) 25%,rgba(0,0,0,.84) 72%);}
-  .t.on .sh{background:rgba(0,0,0,.3);}
-  .t-story.on .sh{background:linear-gradient(180deg,rgba(0,0,0,0) 28%,rgba(0,0,0,.8) 70%);}
-  .t .ph img{transition:transform 1.2s ease;}
-  .t.on .ph img{transform:scale(1.05);}
-  .ds{display:none;max-height:none;opacity:1;font-size:13px;line-height:1.55;}
-  .t.live .em{height:0;opacity:0;}
-  .t.on .em,.t.on.live .em{height:42px;opacity:1;}
-  .t.on .gr{transform:scaleX(2.4);}
-  .t.on .ds{display:block;animation:up .4s ease both;}
+  .bar{padding:0 14px;}
+  .brand{gap:11px;}
+  .brand .lion{width:58px;height:58px;}
+  .brand .word{width:108px;}
+  .lb{padding:12px 10px;gap:3px;}
+  .yr{font-size:12px;letter-spacing:.16em;padding-left:.16em;}
+  .ds{display:none;}
+  .t-tax .ph img{object-position:50% 68%!important;}
+  .t-tw .ph img{object-position:40% 42%!important;}
+  .t-tw .lb{flex-direction:row;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:0 12px;padding-bottom:8px;}
+  .t-tw .nm{white-space:nowrap;}
+  .em{display:none;}
   .ahead{display:flex;}
+  .site-footer{padding:20px 16px;}
   .site-footer .sf-inner{flex-direction:column;align-items:flex-start;}
 }
+
+/* THE OPENING: gold dust becomes the lion, then leaves and draws the grid (#092). Only on screen while html carries "opening". */
+.in{display:none;position:fixed;inset:0;z-index:120;overflow:hidden;cursor:pointer;touch-action:none;}
+.in-bg{position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,#17335E 0%,var(--navy) 55%);}
+.in canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
+.lk{position:absolute;left:0;top:0;opacity:0;pointer-events:none;transform-origin:0 0;max-width:none;}
+.lk-t{font-weight:600;letter-spacing:.2em;text-transform:uppercase;white-space:nowrap;color:var(--lite);}
+.opening .in{display:block;}
+.opening .brand{visibility:hidden;}
+.opening .bar-nav,.opening .bar-m,.opening .ahead{opacity:0;}
+.opening .bar{border-color:transparent;}
+.opening .grid{background:transparent;}
+.opening .t{opacity:0;}
+.opening.out .bar-nav,.opening.out .bar-m,.opening.out .ahead{opacity:1;transition:opacity .6s ease .35s;}
+.opening.out .bar{border-color:var(--gold);transition:border-color .6s ease .4s;}
+.opening.out .t{animation:pop .62s cubic-bezier(.2,1.25,.35,1) calc(var(--i)*60ms + 420ms) both;}
+@keyframes pop{from{opacity:0;transform:scale(.8);}45%{opacity:1;}to{opacity:1;transform:none;}}
+
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto;}
-  .js .grid .ph{opacity:1;filter:none;animation:none!important;}
-  .js .grid .gr{width:34px;animation:none!important;}
-  .js .grid.lit .t::before{animation:none;}
-  .t.on .ds,.arr,.t.live .ph img,.t.live::after{animation:none!important;}
+  .arr,.t.live .ph img,.t.live .ph::after,.brand .word.on{animation:none!important;}
   .em .dr{stroke-dashoffset:0;animation:none!important;}
   .em .fl{opacity:1;animation:none!important;}
-  .ph img,.sh,.ds,.em,.gr{transition:none;}
+  .ph img,.sh::after,.ds,.em{transition:none;}
 }
 </style>
 <style id="a11y-071">
-.skip-link{position:absolute;left:-9999px;top:0;z-index:200;background:#080808;color:#E8C97A;font-family:'Montserrat','Helvetica Neue',Arial,sans-serif;font-size:0.75rem;font-weight:700;letter-spacing:0.22em;text-transform:uppercase;padding:14px 22px;text-decoration:none;border:1px solid #E8C97A;}
+.skip-link{position:absolute;left:-9999px;top:0;z-index:200;background:#0F2341;color:#E8C97A;font-family:'Montserrat','Helvetica Neue',Arial,sans-serif;font-size:0.75rem;font-weight:700;letter-spacing:0.22em;text-transform:uppercase;padding:14px 22px;text-decoration:none;border:1px solid #E8C97A;}
 .skip-link:focus{left:12px;top:12px;}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
 #main:focus{outline:none;}
-a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:2px solid #E8C97A;outline-offset:2px;box-shadow:0 0 0 4px rgba(8,8,8,0.9);}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:2px solid #E8C97A;outline-offset:2px;box-shadow:0 0 0 4px rgba(10,26,51,0.9);}
 .form-consent{font-size:0.78rem;line-height:1.65;color:#8A8A8A;margin-top:16px;}
 .form-consent a{color:#E8C97A;text-decoration:underline;}
 </style>
-<script>document.documentElement.className+=" js";</script>
+<script>
+/* does the opening play? first visit or a refresh, never for reduced motion, a link to a spot on the page, or the Back button */
+(function(){var d=document.documentElement;try{
+var n=performance.getEntriesByType("navigation")[0],t=n?n.type:"navigate",s=sessionStorage.getItem("acuna_open")==="1";
+sessionStorage.setItem("acuna_open","1");
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&!location.hash&&t!=="back_forward"&&(!s||t==="reload")){
+d.classList.add("opening");history.scrollRestoration="manual";setTimeout(function(){d.classList.remove("opening","out");},9500);}
+}catch(e){}})();
+</script>
 <script id="tag-074">
 (function(){
 var K="acuna_optout";
@@ -331,10 +324,19 @@ fbq("track","PageView");
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 
+<!-- THE OPENING. Shown only while it plays, then taken out of the page. -->
+<div class="in" aria-hidden="true">
+  <div class="in-bg"></div>
+  <canvas class="in-gl"></canvas>
+  <img class="lk lk-l" src="/images/mark/lion-disc.svg" alt="">
+  <img class="lk lk-w" src="/images/mark/word.svg" alt="">
+  <img class="lk lk-wc" src="/images/mark/word-c.svg" alt="">
+  <span class="lk lk-t">Edinburg, Texas. Since 2003.</span>
+</div>
+
 <!-- TOP BAR -->
 <header class="bar">
   <div class="bar-side left">
-    <div class="bar-util">Edinburg, Texas. Since 2003.</div>
     <nav class="bar-nav" aria-label="Primary">
       <div class="nv"><a class="nl" href="/about">Our Story</a></div>
       <div class="nv"><a class="nl" href="https://www.txwideinsurance.com">Texaswide Insurance</a>
@@ -350,14 +352,13 @@ fbq("track","PageView");
     </nav>
   </div>
   <a href="/" class="brand" aria-label="The Acuña Organizations, home">
-    <img src="images/mark/monogram.svg" alt="" width="26" height="20">
-    <h1>Acuña</h1>
-    <span>The Acuña Organizations</span>
+    <img class="lion" src="/images/mark/lion-disc.svg" alt="" width="82" height="82">
+    <img class="word" src="/images/mark/word.svg" alt="" width="150" height="55">
+    <h1 class="sr-only">The Acuña Organizations</h1>
   </a>
   <div class="bar-side right">
-    <div class="bar-util"></div>
     <nav class="bar-nav" aria-label="More of the family businesses">
-      <div class="nv"><a class="nl" href="/exclusiva">Exclusiva<span class="xh"> Homes</span></a>
+      <div class="nv"><a class="nl" href="/exclusiva">Exclusiva</a>
         <div class="pn"><div class="pn-in">
           <div class="pn-cols">
             <div><h3>Homes built to own</h3><a href="/exclusiva">See the homes</a><p>Energy efficient new construction.</p></div>
@@ -408,45 +409,45 @@ fbq("track","PageView");
 
 <!-- THE GRID. In the page in reading order, on screen as a mosaic. -->
 <main class="grid" id="main" tabindex="-1" aria-label="The businesses">
-  <a class="t t-story" href="/about" data-biz="story" style="--d:.2s">
-    <span class="ph"><img src="images/acuna-founders.jpg" alt="Robert and Leticia Acuña, Edinburg, Texas" width="1079" height="1861" decoding="async" fetchpriority="high" style="object-position:50% 0"></span>
+  <a class="t t-story" href="/about" data-biz="story" style="--i:1">
+    <span class="ph"><img src="images/acuna-founders.jpg" alt="Robert and Leticia Acuña, Edinburg, Texas" width="1079" height="1861" fetchpriority="high" style="object-position:50% 6%"></span>
     <span class="sh"></span>
-    <span class="lb"><span class="yr">The Family</span><span class="gr"></span><h2 class="nm">Our Story</h2><span class="em" aria-hidden="true"><svg viewBox="0 0 48 32"><path class="dr" pathLength="1" style="--k:0.00s" d="M17 5a11 11 0 1 1 0 22a11 11 0 1 1 0-22"/><path class="dr" pathLength="1" style="--k:0.35s" d="M31 5a11 11 0 1 1 0 22a11 11 0 1 1 0-22"/></svg></span><span class="ds">The family behind every business on this page. Edinburg, since 2003.</span></span>
+    <span class="lb"><span class="em" aria-hidden="true"><svg viewBox="0 0 48 32"><path class="dr" pathLength="1" style="--k:0.00s" d="M17 5a11 11 0 1 1 0 22a11 11 0 1 1 0-22"/><path class="dr" pathLength="1" style="--k:0.35s" d="M31 5a11 11 0 1 1 0 22a11 11 0 1 1 0-22"/></svg></span><span class="yr">The Family</span><h2 class="nm">Our Story</h2><span class="ds">The family behind every business on this page. Edinburg, since 2003.</span></span>
   </a>
-  <a class="t t-tax" href="https://www.txwideinsurance.com/electronic-tax-filing" data-biz="tax" style="--d:1s">
-    <span class="ph"><img src="images/offices/etf-sign.webp" alt="The Electronic Tax Filing sign on the Edinburg office" width="787" height="1400" decoding="async" loading="lazy" style="object-position:50% 30%"></span>
+  <a class="t t-tax" href="https://www.txwideinsurance.com/electronic-tax-filing" data-biz="tax" style="--i:2">
+    <span class="ph"><img src="images/offices/etf-sign.webp" alt="The Electronic Tax Filing sign on the Edinburg office" width="787" height="1400" style="object-position:50% 34%"></span>
     <span class="sh"></span>
-    <span class="lb"><span class="yr">2003</span><span class="gr"></span><h2 class="nm">Electronic Tax Filing</h2><span class="em" aria-hidden="true"><svg viewBox="0 0 32 32"><path class="dr" pathLength="1" style="--k:0.00s" d="M7 2h13l6 6v22H7z"/><path class="dr" pathLength="1" style="--k:0.50s" d="M11.5 18.5l4 4L22 14"/></svg></span><span class="ds">Tax preparation handled correctly, every year, since 2003. No drama.</span></span>
+    <span class="lb"><span class="em" aria-hidden="true"><svg viewBox="0 0 32 32"><path class="dr" pathLength="1" style="--k:0.00s" d="M7 2h13l6 6v22H7z"/><path class="dr" pathLength="1" style="--k:0.50s" d="M11.5 18.5l4 4L22 14"/></svg></span><span class="yr">2003</span><h2 class="nm">Electronic Tax Filing</h2><span class="ds">Tax preparation handled correctly, every year, since 2003. No drama.</span></span>
   </a>
-  <a class="t t-tw" href="https://www.txwideinsurance.com" data-biz="tw" style="--d:1.6s">
-    <span class="ph"><img src="images/offices/texaswide-sign.webp" alt="The Texaswide Insurance sign on the Edinburg office" width="1600" height="900" decoding="async" loading="lazy" style="object-position:50% 35%"></span>
+  <a class="t t-tw" href="https://www.txwideinsurance.com" data-biz="tw" style="--i:3">
+    <span class="ph"><img src="images/offices/texaswide-sign.webp" alt="The Texaswide Insurance sign on the Edinburg office" width="1600" height="900" style="object-position:40% 42%"></span>
     <span class="sh"></span>
-    <span class="lb"><span class="yr">2016</span><span class="gr"></span><h2 class="nm">Texaswide Insurance</h2><span class="em" aria-hidden="true"><svg viewBox="0 0 120 28"><path class="fl" style="--k:0.00s" d="M12 5l2.9 6.1 6.6.9-4.8 4.6 1.2 6.6-5.9-3.2-5.9 3.2 1.2-6.6-4.8-4.6 6.6-.9z"/><path class="fl" style="--k:0.22s" d="M36 5l2.9 6.1 6.6.9-4.8 4.6 1.2 6.6-5.9-3.2-5.9 3.2 1.2-6.6-4.8-4.6 6.6-.9z"/><path class="fl" style="--k:0.44s" d="M60 5l2.9 6.1 6.6.9-4.8 4.6 1.2 6.6-5.9-3.2-5.9 3.2 1.2-6.6-4.8-4.6 6.6-.9z"/><path class="fl" style="--k:0.66s" d="M84 5l2.9 6.1 6.6.9-4.8 4.6 1.2 6.6-5.9-3.2-5.9 3.2 1.2-6.6-4.8-4.6 6.6-.9z"/><path class="fl" style="--k:0.88s" d="M108 5l2.9 6.1 6.6.9-4.8 4.6 1.2 6.6-5.9-3.2-5.9 3.2 1.2-6.6-4.8-4.6 6.6-.9z"/></svg></span><span class="ds">An independent agency. Families, seniors and businesses across Texas. 5.0 on Google, 565+ reviews.</span></span>
+    <span class="lb"><span class="em" aria-hidden="true"><svg viewBox="0 0 120 28"><path class="fl" style="--k:0.00s" d="M12 5l2.9 6.1 6.6.9-4.8 4.6 1.2 6.6-5.9-3.2-5.9 3.2 1.2-6.6-4.8-4.6 6.6-.9z"/><path class="fl" style="--k:0.22s" d="M36 5l2.9 6.1 6.6.9-4.8 4.6 1.2 6.6-5.9-3.2-5.9 3.2 1.2-6.6-4.8-4.6 6.6-.9z"/><path class="fl" style="--k:0.44s" d="M60 5l2.9 6.1 6.6.9-4.8 4.6 1.2 6.6-5.9-3.2-5.9 3.2 1.2-6.6-4.8-4.6 6.6-.9z"/><path class="fl" style="--k:0.66s" d="M84 5l2.9 6.1 6.6.9-4.8 4.6 1.2 6.6-5.9-3.2-5.9 3.2 1.2-6.6-4.8-4.6 6.6-.9z"/><path class="fl" style="--k:0.88s" d="M108 5l2.9 6.1 6.6.9-4.8 4.6 1.2 6.6-5.9-3.2-5.9 3.2 1.2-6.6-4.8-4.6 6.6-.9z"/></svg></span><span class="yr">2016</span><h2 class="nm">Texaswide Insurance</h2><span class="ds">An independent agency. Families, seniors and businesses across Texas. 5.0 on Google, 565+ reviews.</span></span>
   </a>
-  <a class="t t-ex" href="/exclusiva" data-biz="ex" style="--d:2.2s">
-    <span class="ph"><img src="images/about-exclusiva-3563.webp" alt="An Exclusiva home on Las Brisas Street at dusk" width="1200" height="675" decoding="async" loading="lazy" style="object-position:50% 62%"></span>
+  <a class="t t-ex" href="/exclusiva" data-biz="ex" style="--i:4">
+    <span class="ph"><img src="images/about-exclusiva-3563.webp" alt="An Exclusiva home on Las Brisas Street at dusk" width="1200" height="675" style="object-position:50% 62%"></span>
     <span class="sh"></span>
-    <span class="lb"><span class="yr">2024</span><span class="gr"></span><h2 class="nm">Exclusiva Homes</h2><span class="em" aria-hidden="true"><svg viewBox="0 0 40 32"><path class="dr" pathLength="1" style="--k:0.00s" d="M2 17L20 3l18 14"/><path class="dr" pathLength="1" style="--k:0.30s" d="M7 14v16h26V14"/><path class="dr" pathLength="1" style="--k:0.60s" d="M16.5 30V20h7v10"/></svg></span><span class="ds">Homes built to own. Built here. Staying here.</span></span>
+    <span class="lb"><span class="em" aria-hidden="true"><svg viewBox="0 0 40 32"><path class="dr" pathLength="1" style="--k:0.00s" d="M2 17L20 3l18 14"/><path class="dr" pathLength="1" style="--k:0.30s" d="M7 14v16h26V14"/><path class="dr" pathLength="1" style="--k:0.60s" d="M16.5 30V20h7v10"/></svg></span><span class="yr">2024</span><h2 class="nm">Exclusiva Homes</h2><span class="ds">Homes built to own. Built here. Staying here.</span></span>
   </a>
-  <a class="t t-plaza" href="/alexandras-plaza" data-biz="plaza" style="--d:2.8s">
-    <span class="ph"><img src="images/plaza/plaza-01.webp" alt="Alexandra's Plaza from above" width="787" height="1400" decoding="async" loading="lazy" style="object-position:50% 50%"></span>
+  <a class="t t-plaza" href="/alexandras-plaza" data-biz="plaza" style="--i:5">
+    <span class="ph"><img src="images/plaza/plaza-01.webp" alt="Alexandra's Plaza from above" width="787" height="1400" style="object-position:50% 52%"></span>
     <span class="sh"></span>
-    <span class="lb"><span class="yr">Now</span><span class="gr"></span><h2 class="nm">Alexandra's Plaza</h2><span class="em" aria-hidden="true"><svg viewBox="0 0 84 28"><path class="dr" pathLength="1" style="--k:0.00s" d="M1 4h82"/><path class="dr" pathLength="1" style="--k:0.00s" d="M3 8h10v17h-10z"/><path class="dr" pathLength="1" style="--k:0.10s" d="M16 8h10v17h-10z"/><path class="dr" pathLength="1" style="--k:0.20s" d="M30 8h10v17h-10z"/><path class="dr" pathLength="1" style="--k:0.30s" d="M43 8h10v17h-10z"/><path class="dr" pathLength="1" style="--k:0.40s" d="M57 8h10v17h-10z"/><path class="dr" pathLength="1" style="--k:0.50s" d="M71 8h10v17h-10z"/><path class="fl" style="--k:0.30s" d="M5.0 10.5h6v12h-6z"/><path class="fl" style="--k:0.50s" d="M18.6 10.5h6v12h-6z"/><path class="fl" style="--k:0.70s" d="M32.2 10.5h6v12h-6z"/><path class="fl" style="--k:0.90s" d="M45.8 10.5h6v12h-6z"/><path class="fl" style="--k:1.10s" d="M59.4 10.5h6v12h-6z"/></svg></span><span class="ds">Six suites on W Montecristo. Five leased before the walls were done.</span></span>
+    <span class="lb"><span class="em" aria-hidden="true"><svg viewBox="0 0 84 28"><path class="dr" pathLength="1" style="--k:0.00s" d="M1 4h82"/><path class="dr" pathLength="1" style="--k:0.00s" d="M3 8h10v17h-10z"/><path class="dr" pathLength="1" style="--k:0.10s" d="M16 8h10v17h-10z"/><path class="dr" pathLength="1" style="--k:0.20s" d="M30 8h10v17h-10z"/><path class="dr" pathLength="1" style="--k:0.30s" d="M43 8h10v17h-10z"/><path class="dr" pathLength="1" style="--k:0.40s" d="M57 8h10v17h-10z"/><path class="dr" pathLength="1" style="--k:0.50s" d="M71 8h10v17h-10z"/><path class="fl" style="--k:0.30s" d="M5.0 10.5h6v12h-6z"/><path class="fl" style="--k:0.50s" d="M18.6 10.5h6v12h-6z"/><path class="fl" style="--k:0.70s" d="M32.2 10.5h6v12h-6z"/><path class="fl" style="--k:0.90s" d="M45.8 10.5h6v12h-6z"/><path class="fl" style="--k:1.10s" d="M59.4 10.5h6v12h-6z"/></svg></span><span class="yr">Now</span><h2 class="nm">Alexandra's Plaza</h2><span class="ds">Six suites on W Montecristo. Five leased before the walls were done.</span></span>
   </a>
-  <a class="t t-gwin" href="/alexandras-at-gwin" data-biz="gwin" style="--d:3.4s">
-    <span class="ph"><img src="images/gwin/gwin-aerial.webp" alt="The pool and cabin at Alexandra's at Gwin" width="1600" height="900" decoding="async" loading="lazy" style="object-position:50% 50%"></span>
+  <a class="t t-gwin" href="/alexandras-at-gwin" data-biz="gwin" style="--i:6">
+    <span class="ph"><img src="images/gwin/gwin-aerial.webp" alt="The pool and cabin at Alexandra's at Gwin" width="1600" height="900" style="object-position:50% 50%"></span>
     <span class="sh"></span>
-    <span class="lb"><span class="yr">Open</span><span class="gr"></span><h2 class="nm">Alexandra's at Gwin</h2><span class="em" aria-hidden="true"><svg viewBox="0 0 48 28"><path class="dr" pathLength="1" style="--k:0.00s" d="M2 8c5.5-6 9.2 6 14.7 0s9.2 6 14.7 0 9.2 6 14.6 0"/><path class="dr" pathLength="1" style="--k:0.25s" d="M2 17c5.5-6 9.2 6 14.7 0s9.2 6 14.7 0 9.2 6 14.6 0"/><path class="dr" pathLength="1" style="--k:0.50s" d="M2 26c5.5-6 9.2 6 14.7 0s9.2 6 14.7 0 9.2 6 14.6 0"/></svg></span><span class="ds">Event grounds and a private retreat on land the family has held for sixty years.</span></span>
+    <span class="lb"><span class="em" aria-hidden="true"><svg viewBox="0 0 48 28"><path class="dr" pathLength="1" style="--k:0.00s" d="M2 8c5.5-6 9.2 6 14.7 0s9.2 6 14.7 0 9.2 6 14.6 0"/><path class="dr" pathLength="1" style="--k:0.25s" d="M2 17c5.5-6 9.2 6 14.7 0s9.2 6 14.7 0 9.2 6 14.6 0"/><path class="dr" pathLength="1" style="--k:0.50s" d="M2 26c5.5-6 9.2 6 14.7 0s9.2 6 14.7 0 9.2 6 14.6 0"/></svg></span><span class="yr">Open</span><h2 class="nm">Alexandra's at Gwin</h2><span class="ds">Event grounds and a private retreat on land the family has held for sixty years.</span></span>
   </a>
-  <a class="t t-labs" href="/texacuna" data-biz="labs" style="--d:3.9s">
-    <span class="ph"><img src="images/texacuna/home-tile.webp" alt="The TexAcuna Labs orb, orange light inside a blue shell" width="1600" height="1111" decoding="async" loading="lazy" style="object-position:50% 45%"></span>
+  <a class="t t-labs" href="/texacuna" data-biz="labs" style="--i:7">
+    <span class="ph"><img src="images/texacuna/home-tile.webp" alt="The TexAcuna Labs orb, orange light inside a blue shell" width="1600" height="1111" style="object-position:50% 40%"></span>
     <span class="sh"></span>
-    <span class="lb"><span class="yr">Open</span><span class="gr"></span><h2 class="nm">TexAcuna Labs</h2><span class="em" aria-hidden="true"><svg viewBox="0 0 40 32"><path class="dr" pathLength="1" style="--k:0.00s" d="M20 16L6 6"/><path class="dr" pathLength="1" style="--k:0.15s" d="M20 16L35 7"/><path class="dr" pathLength="1" style="--k:0.30s" d="M20 16L8 27"/><path class="dr" pathLength="1" style="--k:0.45s" d="M20 16l14 10"/><path class="fl" style="--k:0.00s" d="M20 12.5a3.5 3.5 0 1 1 0 7a3.5 3.5 0 1 1 0-7"/><path class="fl" style="--k:0.40s" d="M6 4a2 2 0 1 1 0 4a2 2 0 1 1 0-4"/><path class="fl" style="--k:0.50s" d="M35 5a2 2 0 1 1 0 4a2 2 0 1 1 0-4"/><path class="fl" style="--k:0.60s" d="M8 25a2 2 0 1 1 0 4a2 2 0 1 1 0-4"/><path class="fl" style="--k:0.70s" d="M34 24a2 2 0 1 1 0 4a2 2 0 1 1 0-4"/></svg></span><span class="ds">We help owners put AI to work in their business, one step at a time.</span></span>
+    <span class="lb"><span class="em" aria-hidden="true"><svg viewBox="0 0 40 32"><path class="dr" pathLength="1" style="--k:0.00s" d="M20 16L6 6"/><path class="dr" pathLength="1" style="--k:0.15s" d="M20 16L35 7"/><path class="dr" pathLength="1" style="--k:0.30s" d="M20 16L8 27"/><path class="dr" pathLength="1" style="--k:0.45s" d="M20 16l14 10"/><path class="fl" style="--k:0.00s" d="M20 12.5a3.5 3.5 0 1 1 0 7a3.5 3.5 0 1 1 0-7"/><path class="fl" style="--k:0.40s" d="M6 4a2 2 0 1 1 0 4a2 2 0 1 1 0-4"/><path class="fl" style="--k:0.50s" d="M35 5a2 2 0 1 1 0 4a2 2 0 1 1 0-4"/><path class="fl" style="--k:0.60s" d="M8 25a2 2 0 1 1 0 4a2 2 0 1 1 0-4"/><path class="fl" style="--k:0.70s" d="M34 24a2 2 0 1 1 0 4a2 2 0 1 1 0-4"/></svg></span><span class="yr">Open</span><h2 class="nm">TexAcuna Labs</h2><span class="ds">We help owners put AI to work in their business, one step at a time.</span></span>
   </a>
-  <a class="t t-books" href="https://www.amazon.com/dp/B0GXC5KZKX" target="_blank" rel="noopener noreferrer" data-biz="books" style="--d:4.4s">
-    <span class="ph"><img src="images/bos/cell-books.webp" alt="A lit path through tall trees" width="1600" height="800" decoding="async" loading="lazy" style="object-position:50% 50%"></span>
+  <a class="t t-books" href="https://www.amazon.com/dp/B0GXC5KZKX" target="_blank" rel="noopener noreferrer" data-biz="books" style="--i:8">
+    <span class="ph"><img src="images/bos/cell-books.webp" alt="A lit path through tall trees" width="1600" height="800" style="object-position:50% 50%"></span>
     <span class="sh"></span>
-    <span class="lb"><span class="yr">On Amazon</span><span class="gr"></span><h2 class="nm">Books</h2><span class="em" aria-hidden="true"><svg viewBox="0 0 44 32"><path class="dr" pathLength="1" style="--k:0.00s" d="M22 7C17 3 9 3 3 5v22c6-2 14-2 19 2"/><path class="dr" pathLength="1" style="--k:0.30s" d="M22 7c5-4 13-4 19-2v22c-6-2-14-2-19 2"/><path class="dr" pathLength="1" style="--k:0.60s" d="M22 7v22"/></svg></span><span class="ds">Written by Trebor Acuña. On Amazon now.</span></span>
+    <span class="lb"><span class="em" aria-hidden="true"><svg viewBox="0 0 44 32"><path class="dr" pathLength="1" style="--k:0.00s" d="M22 7C17 3 9 3 3 5v22c6-2 14-2 19 2"/><path class="dr" pathLength="1" style="--k:0.30s" d="M22 7c5-4 13-4 19-2v22c-6-2-14-2-19 2"/><path class="dr" pathLength="1" style="--k:0.60s" d="M22 7v22"/></svg></span><span class="yr">On Amazon</span><h2 class="nm">Books</h2><span class="ds">Written by Trebor Acuña. On Amazon now.</span></span>
   </a>
 </main>
 
@@ -478,17 +479,147 @@ function toggleMobileMenu(){
   document.body.style.overflow=open?'':'hidden';
   if(b)b.setAttribute('aria-expanded',open?'false':'true');
 }
+
+/* THE OPENING (#092). Gold dust becomes the lion, the name wipes in, the lion flies to its place in the bar
+   while the dust leaves it and draws the grid, and the photos come in. About 3 seconds. A tap, key or scroll skips ahead.
+   If anything is missing or slow, the page is simply shown. */
+function acunaOpening(done){
+  var root=document.documentElement,q=function(s){return document.querySelector(s);};
+  var I=q('.in'),bg=q('.in-bg'),cv=q('.in-gl'),L=q('.lk-l'),Tg=q('.lk-t'),phone=window.innerWidth<=700,Wd=q(phone?'.lk-wc':'.lk-w');
+  var over=false,raf=0,last=0,t=0,rate=1,X=1.8,out=false,G=null,N=0,K,home,W,H,dpr;
+  var evs=['pointerdown','keydown','wheel','touchmove'];
+  function end(){
+    if(over)return;over=true;
+    cancelAnimationFrame(raf);clearTimeout(guard);
+    evs.forEach(function(e){window.removeEventListener(e,hurry);});window.removeEventListener('resize',end);
+    root.classList.remove('opening','out');try{history.scrollRestoration='auto';}catch(e){}
+    var w=q('.brand .word');if(w)w.classList.add('on');
+    if(G){var x=G.gl.getExtension('WEBGL_lose_context');if(x)x.loseContext();}
+    if(I&&I.parentNode)I.parentNode.removeChild(I);
+    done();
+  }
+  var guard=setTimeout(end,8000);
+  function hurry(e){if(e&&e.cancelable&&(e.type==='wheel'||e.type==='touchmove'))e.preventDefault();rate=4;}
+  function c01(x){return x<0?0:x>1?1:x;}
+  function sm(x){x=c01(x);return x*x*(3-2*x);}
+  function eo(x){return 1-Math.pow(1-c01(x),3);}
+  function eio(x){x=c01(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;}
+
+  var VS='#version 300 es\nprecision highp float;layout(location=0)in vec4 a;layout(location=1)in vec4 b;layout(location=2)in vec2 r;uniform vec2 uR,uC;uniform float uS,uT,uX,uP,uG;out vec3 c;out float al;'
+  +'void main(){vec2 l=(a.xy-.5)*uS;float e=clamp((uT-r.x*.42)/.92,0.,1.);e=1.-pow(1.-e,3.2);float an=atan(l.y,l.x),ra=length(l);'
+  +'float R=mix(uS*(.62+1.5*b.z),ra,e),A=an+(1.-e)*(1.-e)*(2.3+b.w*1.3);vec2 p=vec2(cos(A),sin(A))*R*vec2(1.,mix(.82,1.,e));'
+  +'p+=vec2(sin(uT*3.1+r.y*40.),cos(uT*2.7+r.x*44.))*uS*.035*(1.-e);p+=uC;'
+  +'float f=clamp((uT-uX-r.y*.16)/.62,0.,1.);f=f<.5?4.*f*f*f:1.-pow(-2.*f+2.,3.)/2.;vec2 d=b.xy-p;p+=d*f+vec2(-d.y,d.x)*(b.w-.5)*.55*sin(f*3.14159);'
+  +'float mv=(1.-e)+sin(f*3.14159);float bi=clamp((uT-r.x*.25)/.3,0.,1.);float fo=1.-smoothstep(uX+.62,uX+1.0,uT);'
+  +'vec3 g=vec3(.91,.79,.48),s=vec3(.50,.39,.2);c=mix(mix(s,g,a.z),vec3(1.,.95,.8),clamp(mv*.55+step(.965,r.y)*.6,0.,1.));'
+  +'al=bi*fo*mix(.95,.6,min(mv,1.))*mix(1.,.085,uG);gl_PointSize=uP*mix(1.+.9*mv*r.y,7.5+6.*mv,uG);gl_Position=vec4(p.x/uR.x*2.-1.,1.-p.y/uR.y*2.,0.,1.);}';
+  var FS='#version 300 es\nprecision highp float;in vec3 c;in float al;out vec4 o;void main(){float d=length(gl_PointCoord-.5)*2.;float a=exp(-d*d*3.2)*smoothstep(1.,.75,d)*al;o=vec4(c*a,a*.35);}';
+
+  /* where the lion and the name sit while the opening plays */
+  function lock(){
+    var S,ww,wh,k=490/1332,o={};
+    if(phone){S=Math.min(W*.62,H*.36);ww=S*.92;wh=ww*k;var top=(H-S-66-wh)/2;
+      o.l=[(W-S)/2,top,S];o.w=[(W-ww)/2,top+S+26,ww,wh];o.t=[W/2,top+S+46+wh,Math.max(12,W*.031)];}
+    else{S=Math.min(W*.27,H*.48);ww=S*1.24;wh=ww*k;var g=S*.17,x0=(W-S-g-ww)/2,fs=Math.max(12.5,S*.041),th=wh+fs*2.6;
+      o.l=[x0,(H-S)/2,S];o.w=[x0+S+g,(H-th)/2,ww,wh];o.t=[x0+S+g,(H-th)/2+wh+fs*1.6,fs];}
+    return o;
+  }
+  /* the lion as points: its gold and its shadow lines, read off the logo file itself */
+  function points(){
+    var n=460,c=document.createElement('canvas');c.width=c.height=n;var x=c.getContext('2d',{willReadFrequently:true});
+    x.drawImage(L,0,0,n,n);var d=x.getImageData(0,0,n,n).data,p=[];
+    for(var i=0;i<n*n;i++){var r=d[i*4];if(d[i*4+3]>200&&r>85)p.push([(i%n)/n,((i/n)|0)/n,r>170?1:0]);}
+    return p;
+  }
+  function dust(){
+    cv.width=W*dpr;cv.height=H*dpr;
+    var gl=cv.getContext('webgl2',{premultipliedAlpha:true,antialias:false,alpha:true});if(!gl)return;
+    var P=points();if(P.length<500)return;
+    var p=gl.createProgram(),ok=true;
+    [[gl.VERTEX_SHADER,VS],[gl.FRAGMENT_SHADER,FS]].forEach(function(x){var s=gl.createShader(x[0]);gl.shaderSource(s,x[1]);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))ok=false;gl.attachShader(p,s);});
+    gl.linkProgram(p);if(!ok||!gl.getProgramParameter(p,gl.LINK_STATUS))return;
+    var fr=[].map.call(document.querySelectorAll('.grid .t'),function(t){var r=t.getBoundingClientRect();return[r.left,r.top,r.width,r.height];});
+    var per=fr.reduce(function(s,r){return s+r[2]+r[3];},0);
+    N=phone?15000:34000;var D=new Float32Array(N*10);
+    for(var i=0;i<N;i++){
+      var a=P[(Math.random()*P.length)|0],m=Math.random()*per,j=0;
+      while(j<fr.length-1&&m>fr[j][2]+fr[j][3]){m-=fr[j][2]+fr[j][3];j++;}
+      var r=fr[j],s=Math.random()<.5,tx,ty;
+      if(m<r[2]){tx=r[0]+m;ty=r[1]+(s?r[3]:0);}else{tx=r[0]+(s?r[2]:0);ty=r[1]+Math.min(r[3],m-r[2]);}
+      D.set([a[0]+Math.random()/460,a[1]+Math.random()/460,a[2],0,tx*dpr,ty*dpr,Math.random(),Math.random(),Math.random(),Math.random()],i*10);
+    }
+    var u={};['uR','uC','uS','uT','uX','uP','uG'].forEach(function(n){u[n]=gl.getUniformLocation(p,n);});
+    gl.bindVertexArray(gl.createVertexArray());gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,D,gl.STATIC_DRAW);
+    [[0,4,0],[1,4,16],[2,2,32]].forEach(function(v){gl.enableVertexAttribArray(v[0]);gl.vertexAttribPointer(v[0],v[1],gl.FLOAT,false,40,v[2]);});
+    gl.viewport(0,0,cv.width,cv.height);gl.clearColor(0,0,0,0);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.useProgram(p);
+    cv.addEventListener('webglcontextlost',function(){cv.style.display='none';G=null;});
+    G={gl:gl,u:u};draw(-1);gl.finish(); /* drawn once, unseen, so the first moment does not stutter */
+  }
+  /* the photos on screen are loaded and decoded, so none of them comes in blank */
+  var left=0;
+  function photos(){
+    [].forEach.call(document.querySelectorAll('.grid .ph img'),function(im){
+      if(im.getBoundingClientRect().top>H||!im.decode)return;
+      var gone=false,f=function(){if(!gone){gone=true;left--;}};
+      left++;im.decode().then(f,f);
+    });
+  }
+  function begin(){
+    if(over)return;
+    try{
+      window.scrollTo(0,0);
+      W=root.clientWidth;H=window.innerHeight;dpr=Math.min(2,window.devicePixelRatio||1);
+      photos();K=lock();var h=q('.brand .lion').getBoundingClientRect();home=[h.left,h.top,h.width];
+      L.style.width=L.style.height=K.l[2]+'px';
+      Wd.style.width=K.w[2]+'px';Wd.style.height=K.w[3]+'px';Wd.style.transform='translate('+K.w[0]+'px,'+K.w[1]+'px)';
+      Tg.style.fontSize=K.t[2]+'px';Tg.style.transform='translate('+K.t[0]+'px,'+K.t[1]+'px)'+(phone?' translateX(-50%)':'');
+      try{dust();}catch(e){G=null;}
+      evs.forEach(function(e){window.addEventListener(e,hurry,{passive:false});});window.addEventListener('resize',end);
+      raf=requestAnimationFrame(frame);
+    }catch(e){end();}
+  }
+  function draw(at){
+    if(!G)return;
+    var gl=G.gl,g=G.u;gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.uniform2f(g.uR,cv.width,cv.height);gl.uniform2f(g.uC,(K.l[0]+K.l[2]/2)*dpr,(K.l[1]+K.l[2]/2)*dpr);
+    gl.uniform1f(g.uS,K.l[2]*dpr);gl.uniform1f(g.uT,at);gl.uniform1f(g.uX,X);gl.uniform1f(g.uP,Math.max(1.7,K.l[2]/200)*dpr);
+    gl.uniform1f(g.uG,1);gl.drawArrays(gl.POINTS,0,(N/5)|0);gl.uniform1f(g.uG,0);gl.drawArrays(gl.POINTS,0,N);
+  }
+  function frame(now){
+    if(over)return;
+    /* a slow frame never makes the dust jump, and a tap speeds it up instead of cutting */
+    if(last)t+=Math.min(.05,(now-last)/1000)*(out?1:rate);
+    last=now;
+    if(!out&&t>=X){
+      if(t<4&&left>0)X=t+.02;
+      else{out=true;X=t;root.classList.add('out');}
+    }
+    var u=eio((t-X)/.95),w=1-sm((t-X)/.35),s=K.l[2]+(home[2]-K.l[2])*u;
+    L.style.transform='translate('+(K.l[0]+(home[0]-K.l[0])*u)+'px,'+(K.l[1]+(home[1]-K.l[1])*u)+'px) scale('+s/K.l[2]+')';
+    L.style.opacity=out?1:sm((t-1)/.38);
+    Wd.style.opacity=Tg.style.opacity=w;
+    Wd.style.clipPath='inset(-5% '+(100-100*eo((t-.72)/.75))+'% -5% 0)';Tg.style.clipPath='inset(-5% '+(100-100*eo((t-1.02)/.6))+'% -5% 0)';
+    bg.style.opacity=1-sm((t-X-.12)/.6);
+    draw(t);
+    if(t>=X+1.15)return end();
+    raf=requestAnimationFrame(frame);
+  }
+  if(!I||!L||!Wd||!q('.brand .lion'))return end();
+  /* wait for the logo, not longer than two and a half seconds */
+  var late=setTimeout(function(){if(!raf)end();},2500);
+  Promise.all([L,Wd].map(function(im){return im.decode?im.decode():Promise.resolve();})).then(function(){if(!over){clearTimeout(late);begin();}},end);
+}
+
 (function(){
   var ORDER=['tax','tw','ex','plaza','gwin','labs','books','story'];
-  var grid=document.getElementById('main');
-  if(!grid){document.documentElement.className=document.documentElement.className.replace('js','');return;}
-  var tiles={},names={},ok=true;
-  ORDER.forEach(function(id){
+  var root=document.documentElement,grid=document.getElementById('main');
+  var tiles={},names={},ok=!!grid;
+  if(ok)ORDER.forEach(function(id){
     tiles[id]=grid.querySelector('[data-biz="'+id+'"]');
     if(!tiles[id]){ok=false;return;}
     var n=tiles[id].querySelector('.nm');names[id]=n?n.textContent:id;
   });
-  if(!ok){grid.classList.add('quick');return;}
+  if(!ok){root.classList.remove('opening');return;}
   var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* Every photo is a plain link straight to that business. Nothing opens in between, and nothing on the page counts.
@@ -517,58 +648,47 @@ function toggleMobileMenu(){
   }
   paint();
 
-  /* the light: rests on one business at a time, in the order the family built them, then moves to the next */
+  /* the light: rests on one business at a time, in the order the family built them, then moves to the next.
+     On a phone it only rests on a photo that is on screen. */
   var live=null,held=false,timer=0;
   function light(id){
     live=id;
     ORDER.forEach(function(k){tiles[k].classList.toggle('live',k===id);});
   }
-  function pass(){
-    if(held||document.hidden)return;
-    var left=ORDER.filter(function(k){return !seen[k];});
-    if(!left.length)left=ORDER;
-    var i=ORDER.indexOf(live),n=null;
-    for(var s=1;s<=ORDER.length&&!n;s++){var k=ORDER[(i+s)%ORDER.length];if(left.indexOf(k)>-1)n=k;}
-    light(n);
+  function onScreen(k){
+    var r=tiles[k].getBoundingClientRect(),H=window.innerHeight,v=Math.min(r.bottom,H)-Math.max(r.top,0);
+    return v>=r.height*.6;
   }
+  function pick(from){
+    var left=ORDER.filter(function(k){return !seen[k]&&onScreen(k);});
+    if(!left.length)left=ORDER.filter(onScreen);
+    if(!left.length)return null;
+    for(var s=1;s<=ORDER.length;s++){var k=ORDER[(from+s+ORDER.length)%ORDER.length];if(left.indexOf(k)>-1)return k;}
+    return null;
+  }
+  function pass(){if(!held&&!document.hidden)light(pick(ORDER.indexOf(live)));}
   function start(){
     if(timer)return;
-    grid.classList.add('ready');
-    light(nextUp()||ORDER[0]);
+    light(pick(-1));
     timer=reduce?1:setInterval(pass,7200);
   }
-  grid.addEventListener('mouseover',function(){held=true;light(null);});
-  grid.addEventListener('mouseleave',function(){if(held){held=false;light(nextUp()||ORDER[0]);}});
+  if(window.matchMedia&&window.matchMedia('(hover:hover)').matches){
+    grid.addEventListener('mouseover',function(){held=true;light(null);});
+    grid.addEventListener('mouseleave',function(){if(held){held=false;light(pick(-1));}});
+  }
+  var wait=0;
+  window.addEventListener('scroll',function(){
+    if(!timer||held||reduce)return;clearTimeout(wait);
+    wait=setTimeout(function(){if(!live||!onScreen(live)){clearInterval(timer);light(pick(live?ORDER.indexOf(live):-1));timer=setInterval(pass,7200);}},180);
+  },{passive:true});
   ORDER.forEach(function(id){tiles[id].addEventListener('click',function(){went(id);});});
   if(go)go.addEventListener('click',function(){went(go.getAttribute('data-to'));});
   /* coming back with the Back button: the page may be the one that was left, so it catches up */
-  window.addEventListener('pageshow',function(e){if(e.persisted){load();paint();held=false;if(timer)light(nextUp()||ORDER[0]);}});
+  window.addEventListener('pageshow',function(e){if(e.persisted){load();paint();held=false;if(timer)light(pick(-1));}});
 
-  /* the opening */
-  var quick=false;
-  try{quick=sessionStorage.getItem('acuna_open')==='1';sessionStorage.setItem('acuna_open','1');}catch(e){}
-  if(reduce||quick){grid.classList.add('quick');setTimeout(start,reduce?0:500);}
-  else{grid.classList.add('lit');setTimeout(start,5800);}
-
-  /* phone: the tile in the middle of the screen wakes up as you scroll */
-  var list=[].slice.call(grid.querySelectorAll('.t'));
-  var mq=window.matchMedia?window.matchMedia('(max-width:640px)'):null,raf=0;
-  function wake(){
-    raf=0;
-    if(!mq||!mq.matches){list.forEach(function(t){t.classList.remove('on');});return;}
-    var H=window.innerHeight,max=document.documentElement.scrollHeight-H;
-    var y=window.pageYOffset||0,ratio=max>0?Math.min(1,Math.max(0,y/max)):0,line=H*ratio;
-    var best=null,bd=1e9;
-    list.forEach(function(t){
-      var r=t.getBoundingClientRect(),d=line<r.top?r.top-line:(line>r.bottom?line-r.bottom:0);
-      if(d<bd){bd=d;best=t;}
-    });
-    list.forEach(function(t){t.classList.toggle('on',t===best);});
-  }
-  function ask(){if(!raf)raf=window.requestAnimationFrame(wake);}
-  window.addEventListener('scroll',ask,{passive:true});
-  window.addEventListener('resize',ask);
-  wake();
+  /* the head of the page already decided whether the opening plays */
+  if(root.classList.contains('opening'))acunaOpening(function(){setTimeout(start,700);});
+  else setTimeout(start,reduce?0:500);
 })();
 </script>
 </body>
