@@ -86,7 +86,6 @@ nav .lk a:hover,.ln a:hover{color:var(--gold)}
 .stage canvas{position:absolute;inset:0;width:100%;height:100%}
 .stage::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(var(--bg),#06060600 16%),linear-gradient(0deg,var(--bg) 2%,#060606c4 22%,#06060600 52%)}
 .cap{position:absolute;z-index:1;left:var(--g);right:var(--g);bottom:max(9svh,64px);max-width:44rem;opacity:0;visibility:hidden}.cap p{margin-bottom:22px;color:#E6E0CC}.cap:first-of-type{opacity:1;visibility:visible}
-.true{position:absolute;z-index:1;left:var(--g);bottom:18px;margin:0;max-width:none;font-size:.84rem;color:var(--dim)}
 /* picture and words, side by side */
 .rows{padding-block:clamp(70px,10vw,160px) 0}.rows>h2,.rows>.ey,.rows>.lead{margin-inline:var(--g)}.rows>h2{margin-bottom:clamp(30px,4vw,60px)}
 .row{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);align-items:center;gap:clamp(28px,5vw,90px);margin-bottom:clamp(50px,7vw,120px);padding-right:var(--g)}
@@ -102,7 +101,6 @@ nav .lk a:hover,.ln a:hover{color:var(--gold)}
 /* photos from the place */
 .shots{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;padding:0 var(--g) 18px;scrollbar-width:thin;scrollbar-color:#f0cf6366 #0000}
 .shots button{flex:none;height:clamp(240px,34vw,560px);scroll-snap-align:center;overflow:hidden;background:#0c0c0c}.shots img{display:block;height:100%;width:auto;max-width:none;transition:transform .8s cubic-bezier(.2,.6,.2,1)}.shots button:hover img{transform:scale(1.03)}
-.hint{margin:10px var(--g) 0;font-size:.9rem;color:var(--dim)}
 #lb{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;background:#040404f2}#lb.open{display:flex}
 #lb img{max-width:92vw;max-height:86svh;display:block}#lb button{position:absolute;min-width:52px;min-height:52px;font-size:1.7rem;color:var(--ink)}#lb .x{top:10px;right:14px}#lb .p{left:8px;top:50%;translate:0 -50%}#lb .n{right:8px;top:50%;translate:0 -50%}#lb p{position:absolute;bottom:12px;left:0;right:0;text-align:center;margin:0;font-size:.9rem;color:var(--dim)}
 /* things that come in as you reach them */
@@ -220,10 +218,10 @@ fbq("track","PageView");
  <div class="six fade" id="six" data-r><ol aria-label="Five of six suites are leased. One is left."><li style="--i:0"></li><li style="--i:1"></li><li style="--i:2"></li><li style="--i:3"></li><li style="--i:4"></li><li class="last"></li></ol><p><b>Five of six leased</b> <span>before the building was finished.</span></p><a href="#last-suite" data-cta="strip"><b>One left</b><span>About 550 sq ft. When it's gone, the Plaza is full.</span></a></div>
 </div>
 <section class="film" id="film" aria-label="A walk along the front of the Plaza"><div class="stage"><canvas role="img" aria-label="Moving along the front of Alexandra's Plaza from the corner tower past all six doors, then back to see the whole building and the new concrete lot"></canvas>
-<div class="cap" data-a="-1" data-b=".24"><h2>This is the Plaza now.</h2><p>Keep scrolling. Walk the front, door by door.</p></div>
+<div class="cap" data-a="-1" data-b=".24"><h2>This is the Plaza now.</h2></div>
 <div class="cap" data-a=".34" data-b=".68"><h2>The parking lot is in.</h2><p>The frame is up. The stucco is done. The concrete is down. The crew is on finishing touches.</p></div>
 <div class="cap" data-a=".86" data-b="9"><h2>Then the doors open.</h2><p>One suite is left, about 550 square feet. It leases direct from the owner.</p><a class="cta" data-cta="film" href="#last-suite">Ask about the last suite</a></div>
-<p class="true">Our own photo from the site, December 16, 2026. Brightened and sharpened.</p></div></section>
+</div></section>
 <section class="pad two tall" id="the-build">
  <div data-r><span class="ey">The build</span><h2>Built to hold. Not to flip.</h2><p>Alexandra's Plaza is the second property to carry her name. Six commercial suites at 1112 W Montecristo, on one of the busiest corridors in Edinburg.</p><p>Five of the six suites were leased before the walls were finished. That is what happens when a building goes up on the right road, with a landlord you can look in the eye.</p><p>The building is held by the family that built it. Every decision rests with the owner.</p></div>
  <figure data-r style="--i:2"><img src="/images/plaza/plaza-dec16-tower-hd.webp" srcset="/images/plaza/plaza-dec16-tower-hd-m.webp 700w, /images/plaza/plaza-dec16-tower-hd.webp 1200w" sizes="(max-width:820px) 100vw, 40vw" alt="The corner tower of Alexandra's Plaza, stucco and storefront glass finished" width="1200" height="1380" loading="lazy"></figure>
@@ -231,7 +229,7 @@ fbq("track","PageView");
 <section class="pad" id="progress">
  <span class="ey" data-r>Progress</span><h2 data-r>Where the work is right now.</h2>
  <ol class="track" data-r><li class="done"><b>Ground broke</b><span>Done</span></li><li class="done"><b>Framed</b><span>Done</span></li><li class="done"><b>Stucco</b><span>Done</span></li><li class="done"><b>Parking lot</b><span>Done</span></li><li class="now"><b>Finishing touches</b><span>Now</span></li><li><b>Doors open</b><span>Then</span></li></ol>
- <p class="fine" data-r>No projected dates on this page. When a phase is finished, it moves. The raw footage from the site goes up on <a class="ln2" href="https://instagram.com/exclusiva_homes">Instagram</a> as it happens.</p>
+ <p class="fine" data-r>The raw footage from the site goes up on <a class="ln2" href="https://instagram.com/exclusiva_homes">Instagram</a> as it happens.</p>
 </section>
 <section id="from-the-site" aria-label="Photos from the site">
  <div class="shots">
@@ -245,7 +243,6 @@ fbq("track","PageView");
   <button><img src="/images/plaza/plaza-03.webp" alt="Alexandra's Plaza, the corner tower and storefront glass" width="787" height="1400" loading="lazy" data-full="/images/plaza/plaza-tower-hd.webp"></button>
   <button><img src="/images/plaza/plaza-04.webp" alt="Alexandra's Plaza, stucco and storefront detail" width="787" height="1400" loading="lazy"></button>
  </div>
- <p class="hint">From the site. The first three are from December 16, 2026. The rest are from earlier in the build. Tap any photo to open it.</p>
 </section>
 <section class="pad two" id="last-suite">
  <div data-r><span class="ey">The last suite</span><h2>Want it? Call the family.</h2><a class="tel" data-cta="suite-call" href="tel:+19563810055">(956) 381-0055</a><p>One call. No leasing office, no application portal, no waiting on a manager in another state.</p>
