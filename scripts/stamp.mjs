@@ -8,8 +8,10 @@ const SHA = process.env.VERCEL_GIT_COMMIT_SHA || 'local';
 const PLACEHOLDER = '__BUILD_SHA__';
 
 const html = d => readdirSync(d).filter(f => f.endsWith('.html'));
-// the TexAcuna lead pages live one folder down
-const files = [...html('.'), ...html('texacuna').map(f => `texacuna/${f}`)];
+// pages that live under a parent page, one or two folders down
+const FOLDERS = ['texacuna', 'exclusiva', 'alexandras-at-gwin', 'alexandras-plaza',
+  'es/exclusiva', 'es/alexandras-at-gwin', 'es/alexandras-plaza'];
+const files = [...html('.'), ...FOLDERS.flatMap(d => html(d).map(f => `${d}/${f}`))];
 if (files.length === 0) {
   console.error('stamp: FAIL - no .html files at repo root');
   process.exit(1);

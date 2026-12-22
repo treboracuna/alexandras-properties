@@ -8,6 +8,8 @@ The ACUÑA umbrella site. Alexandra's Properties owns the real estate; Exclusiva
 
 **Test suite:** `npm test` runs `scripts/gate-test.js` - 15 assertions covering the #074 tracking gate across three states: Global Privacy Control on, opted out via localStorage, and default allowed. Expected count is 15 green. A count that disagrees with 15 is a finding, not something to paper over. The harness runs the tag block in a context where `window` IS the global object; a harness that passes `window` in as a parameter reports a false failure.
 
+**Pages under a parent (#106, Dec 22 2026):** the home pages under `/exclusiva`, the Gwin pages (stay, events, rates), the Plaza's last suite, and the Spanish version of each under `/es` are WRITTEN BY `python3 scripts/make-subpages.py`. The words live in that file; never edit those pages by hand. After changing it, or the nav, footer or tracking block of `exclusiva.html`, `alexandras-at-gwin.html` or `alexandras-plaza.html`, run it again, then `node scripts/subpages-test.js` (0 failed). A home's price or size changes there AND in `exclusiva.html` in the same ticket; the test compares them. A new page also goes in `sitemap.xml`.
+
 @.claude/rules/rules-git-discipline.md
 @.claude/rules/rules-verification.md
 @.claude/rules/rules-never-delete.md
