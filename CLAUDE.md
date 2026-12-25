@@ -12,6 +12,8 @@ The ACUÑA umbrella site. Alexandra's Properties owns the real estate; Exclusiva
 
 **TexAcuna look (#109, Dec 25 2026):** the SIGNAL is the star of `/texacuna`: the logo's rings, the orange light, and the T in the gap. Never point the T out in words anywhere. The opening clears the busywork; "Tested. Tested. Trusted." builds the mark one passed test at a time, and the first try fails on purpose. The orb has ONE small place, the "What is eating your time?" card, and is never the center (Trebor: "show it way less"). The glowing cube is gone and does not come back ("out of place, excessive, loud"). The bar: "simple future feel, not performative future", everything with intention. To look at one moment of either piece, in the console: `signal.open(2.3)`, `signal.prove(3)`, and `null` to let go. The old orb and cube files stay in `images/texacuna/`, unused.
 
+**Ezra's public pages (#110, Dec 25 2026):** `/texacuna/ezra` and the five pages under it are WRITTEN BY `python3 scripts/make-ezra.py`; never edit them by hand. Their look is `texacuna/ezra/ezra.css`, their motion `ezra.js`, and the drawn Ezra screens `screens.js` and `screens.css`. Every person, client and dollar in the screens is made up and stays that way. No prices, no launch date, no agency named except Texaswide, no SOC 2 or HITRUST claim, and no "your clients are visible only to your agency" before February 1 2027. The TexAcuna orb is not on these pages.
+
 @.claude/rules/rules-git-discipline.md
 @.claude/rules/rules-verification.md
 @.claude/rules/rules-never-delete.md

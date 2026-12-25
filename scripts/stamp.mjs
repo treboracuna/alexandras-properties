@@ -9,7 +9,7 @@ const PLACEHOLDER = '__BUILD_SHA__';
 
 const html = d => readdirSync(d).filter(f => f.endsWith('.html'));
 // pages that live under a parent page, one or two folders down
-const FOLDERS = ['texacuna', 'exclusiva', 'alexandras-at-gwin', 'alexandras-plaza',
+const FOLDERS = ['texacuna', 'texacuna/ezra', 'exclusiva', 'alexandras-at-gwin', 'alexandras-plaza',
   'es/exclusiva', 'es/alexandras-at-gwin', 'es/alexandras-plaza'];
 const files = [...html('.'), ...FOLDERS.flatMap(d => html(d).map(f => `${d}/${f}`))];
 if (files.length === 0) {
