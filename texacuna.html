@@ -135,7 +135,7 @@ p{text-wrap:pretty;}
 .egg-x{position:absolute;top:4px;right:4px;width:44px;height:44px;color:var(--gold);}
 .labq{font-size:clamp(2.5rem,5vw,4.5rem)!important;line-height:1.16!important;}.labq span{display:block;white-space:nowrap;}.labw{display:inline-block;width:1.742em;height:auto;font-size:1.32em;vertical-align:baseline;margin:0 .06em -.055em 0;overflow:visible;}
 .egg-go{margin:20px 0 18px!important;padding:0!important;}.egg-go .btn{font-size:1.1rem;position:relative;box-shadow:0 0 0 1px #fff,0 0 34px rgba(255,255,255,.3);}.egg-go .btn::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:0 0 22px 3px rgba(251,126,30,.75),0 0 60px rgba(251,126,30,.45);opacity:0;will-change:opacity;animation:go 2.4s ease-in-out infinite;}.egg-go .btn span{display:inline-block;margin-left:8px;transition:transform .2s;}.egg-go .btn:hover span{transform:translateX(5px);}@keyframes go{50%{opacity:1;}}
-.egg-note .egg-sign{color:#fff!important;}.egg-note{background:#131F40;}.egg{text-decoration-color:#FF9A3D;}.egg:hover,.egg[aria-expanded=true]{color:#fff;}.egg-x{color:#fff;}@media(max-width:1000px){.lab-head>div:first-child{display:contents;}.labq{margin:0;}}@media(max-width:640px){.egg-go .btn{font-size:1rem;width:100%;padding-left:8px;padding-right:8px;white-space:nowrap;}}@media(max-width:350px){.egg-go .btn{font-size:.86rem;}}
+.egg-note .egg-sign{color:#fff!important;}.egg-note{background:#131F40;}.egg{text-decoration-color:#FF9A3D;}.egg:hover,.egg[aria-expanded=true]{color:#fff;}.egg-x{color:#fff;}@media(max-width:1000px){.lab-head>div:first-child{display:contents;}.labq{margin:0;}}@media(max-width:640px){.egg-go .btn{font-size:1rem;width:100%;padding-left:8px;padding-right:8px;white-space:nowrap;}}@media(max-width:420px){.egg-go .btn{font-size:.94rem;}}@media(max-width:380px){.egg-go .btn{font-size:.86rem;}}@media(max-width:340px){.egg-go .btn{white-space:normal;}}
 /* the line under the lab */
 .sig{padding:40px 0 100px;}.sig .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:60px;align-items:center;}.sig h2 span{display:block;}.sig p{color:var(--soft);font-size:1.16rem;}
 .ghost{background:none;color:#fff;box-shadow:inset 0 0 0 1.5px #6F93EA;flex:none;}.ghost:hover{background:#6F93EA;color:var(--bg);}
@@ -182,7 +182,6 @@ p{text-wrap:pretty;}
 .meter small{display:block;font-size:.9rem;font-weight:500;color:var(--soft);}
 .goal{font-weight:700;margin-bottom:10px;}.tool .btn,.tool .shut{align-self:flex-start;}.tool .shut{display:flex;align-items:center;min-height:56px;font-weight:600;color:var(--soft);}
 .open{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-top:26px;padding:28px 34px;}.open h3{margin-bottom:4px;}.open p{color:var(--soft);}
-.form .only{display:none;}.form.apply .only{display:block;}
 /* faq */
 .pl{width:16px;height:16px;position:relative;}.pl::before,.pl::after{content:'';position:absolute;background:var(--gold);transition:transform .25s;}.pl::before{left:0;right:0;top:7px;height:2px;}.pl::after{top:0;bottom:0;left:7px;width:2px;}details[open] .pl::after{transform:scaleY(0);}
 .faq{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:70px;align-items:start;}
@@ -203,6 +202,14 @@ p{text-wrap:pretty;}
 .form .btn{width:100%;}.form-consent{font-size:.92rem;color:var(--soft);margin-top:16px;line-height:1.55;}.form-consent a{color:var(--gold);text-decoration:underline;}
 .form-status{min-height:26px;margin-top:12px;font-weight:700;color:var(--gold);}
 .next{margin-top:34px;padding:24px 28px 26px;}.next p{color:var(--soft);margin-top:8px;}
+/* the short form: tap what hurts, a name, and one way to reach them */
+.form fieldset{border:0;margin:0 0 24px;padding:0;min-width:0;}.form legend{font-weight:700;font-size:1.12rem;padding:0;margin-bottom:12px;}
+.form .tap{display:grid;gap:8px;}.form .tap label{position:relative;display:flex;align-items:center;margin:0;min-height:50px;padding:10px 16px 10px 46px;border:1px solid var(--line);background:rgba(40,61,111,.3);font-weight:600;font-size:1rem;cursor:pointer;transition:border-color .2s,background .2s;}
+.form .tap input{position:absolute;opacity:0;width:1px;height:1px;min-height:0;margin:0;padding:0;left:16px;}
+.form .tap label::before{content:'';position:absolute;left:16px;top:50%;width:16px;height:16px;margin-top:-8px;border:2px solid var(--gold);border-radius:50%;transition:background .2s,box-shadow .2s;}
+.form .tap label:hover{border-color:var(--gold);}.form .tap label:has(input:checked){border-color:var(--gold);background:var(--hi);}.form .tap label:has(input:checked)::before{background:var(--glow);box-shadow:inset 0 0 0 3px var(--shadow);}.form .tap label:has(input:focus-visible){outline:2px solid var(--gold);outline-offset:2px;}
+.form .reach{font-weight:600;margin:0 0 12px;}.form small{font-size:.92rem;font-weight:500;color:var(--soft);}.form textarea{min-height:84px;}.form-next{display:none;margin-top:14px;color:var(--soft);}
+@media(max-width:640px){.form-next{display:block;}.form input:not([type=hidden]):not([type=radio]){margin-bottom:16px;}}
 /* footer */
 .site-footer{border-top:1px solid var(--line);background:var(--bg);padding:60px 24px 34px;color:var(--soft);}
 .sf-inner{max-width:67.5rem;margin:0 auto;display:flex;flex-direction:column;align-items:center;text-align:center;gap:24px;}
@@ -223,7 +230,7 @@ p{text-wrap:pretty;}
 .sig{padding:0 0 70px;}.sig .wrap{grid-template-columns:minmax(0,1fr);gap:18px;}}
 @media(max-width:640px){
 :root{--nav:64px;}.nav{padding:0 12px 0 16px;}.nav .lg svg{height:42px;}.wrap{padding:0 18px;}.sec{padding:84px 0;}
-.lab{padding:84px 0 0;}
+.lab{padding:84px 0 0;}#week .ask{display:none;}#week .two{gap:30px;}.talk .next{display:none;}.egg-note{padding:30px 20px 26px;}
 .law{padding:0 14px 84px;}.law,.sig h2{font-size:min(2.2rem,9vw);}.lock{flex-direction:column;gap:22px;}#mk{width:170px;}#wd{width:min(80vw,330px);}.ai .slot{width:92px;margin-left:2px;}.ai .say{gap:18px;}
 .ai{padding:26px 20px 28px;}.ans .btn{width:100%;}
 .tool .in,.blue div{padding:24px 20px 26px;}.tool .btn,.open .btn{width:100%;}.open{padding:24px 20px 26px;}
@@ -286,32 +293,6 @@ d.className+=' intro';window.endIntro=function(){if(!/intro/.test(d.className))r
   </div>
 </header>
 
-<section class="lab" id="lab">
-  <div class="wrap lab-head rv">
-    <div><h2 class="labq">What does <span><svg class="labw" role="img" aria-label="lab" viewBox="7.4 -77 174.2 81"><path fill="#FF9A3D" d="M9.4 0V-75H18.8V0ZM64.1 1.1Q54 1.1 47.4 0Q40.8 -1 37.6 -4.6Q34.4 -8.2 34.4 -15.7Q34.4 -23.3 37.4 -26.9Q40.4 -30.5 46.9 -31.6Q53.5 -32.7 64.1 -32.7Q72.7 -32.7 78.5 -32.3Q84.3 -31.9 88.9 -30.9Q88.8 -37.4 88 -41.1Q87.2 -44.9 85.1 -46.7Q82.9 -48.5 78.8 -49Q74.7 -49.5 67.8 -49.5Q60 -49.5 55.6 -49.2Q51.2 -48.8 49.2 -47.9Q47.2 -47.1 46.7 -45.4Q46.1 -43.8 46.1 -41.1H36.8Q36.8 -46.4 38.2 -49.6Q39.6 -52.8 43.1 -54.5Q46.6 -56.2 52.6 -56.7Q58.6 -57.3 67.8 -57.3Q77.7 -57.3 83.7 -56.1Q89.7 -54.8 92.9 -51.5Q96 -48.2 97.1 -42.3Q98.2 -36.4 98.2 -27.1V0H88.9V-3.9Q87.2 -2.1 84.3 -1Q81.3 0 76.5 0.6Q71.6 1.1 64.1 1.1ZM64.1 -6.5Q72.4 -6.5 77.4 -6.7Q82.4 -6.9 84.8 -7.8Q87.3 -8.7 88.1 -10.6Q88.9 -12.6 88.9 -16.1V-24.8L64.1 -25Q57.5 -25.1 53.4 -24.9Q49.4 -24.6 47.3 -23.7Q45.2 -22.8 44.5 -20.9Q43.8 -18.9 43.8 -15.7Q43.8 -12.5 44.5 -10.6Q45.2 -8.8 47.3 -7.9Q49.4 -7 53.4 -6.8Q57.5 -6.5 64.1 -6.5ZM145.2 1.1Q136.1 1.1 129.9 -0.3Q123.7 -1.7 120.1 -6.4V0H110.7V-75H120.1V-49.9Q123.7 -54.6 129.9 -56Q136.1 -57.3 145.2 -57.3Q154.6 -57.3 161.2 -56.3Q167.8 -55.4 171.8 -52.4Q175.9 -49.5 177.7 -43.8Q179.6 -38 179.6 -28.4Q179.6 -18.6 177.7 -12.6Q175.9 -6.7 171.8 -3.8Q167.8 -0.8 161.2 0.1Q154.6 1.1 145.2 1.1ZM170.2 -28.4Q170.2 -35.4 169.5 -39.6Q168.8 -43.8 166.4 -45.9Q164 -48 159 -48.8Q153.9 -49.5 145.2 -49.5Q137.2 -49.5 132.3 -48.8Q127.3 -48 124.7 -45.9Q122.1 -43.8 121.1 -39.6Q120.1 -35.4 120.1 -28.4Q120.1 -21.2 121.1 -16.8Q122.1 -12.5 124.7 -10.3Q127.3 -8.2 132.3 -7.4Q137.2 -6.7 145.2 -6.7Q153.9 -6.7 159 -7.4Q164 -8.2 166.4 -10.3Q168.8 -12.5 169.5 -16.8Q170.2 -21.2 170.2 -28.4Z"/></svg> mean?</span></h2></div>
-    <div class="eggbox"><p class="lead"><strong>Put simply, a lab is where you test things until they work.</strong> We find the biggest problem in our own businesses, build the fix, and make sure it works for us first. <button type="button" class="egg" id="egg-btn" aria-expanded="false" aria-controls="egg-note">Then we bring it to other businesses.</button></p>
-      <div class="egg-note hud" id="egg-note" role="note" hidden>
-        <button type="button" class="egg-x" aria-label="Close note">&#10005;</button>
-        <p>By the way, this might sound selfish. We built these fixes for our own problems, in our own businesses.</p>
-        <p>But if it works for us, we&rsquo;re comfortable sharing it with you. It&rsquo;s tested, and our own businesses are the testimony.</p>
-        <p class="egg-go"><a href="/texacuna/lets-talk-about-it?from=note" class="btn" data-cta="note">We might have the same problem <span aria-hidden="true">&rarr;</span></a></p>
-        <p class="egg-sign">That&rsquo;s what TexAcuna Labs is for.</p>
-      </div></div>
-  </div>
-  <div class="sg-test" id="test"><canvas id="proof" aria-hidden="true"></canvas>
-    <div class="wrap">
-      <ol class="sg-steps" id="steps"><li class="ok"><b>Tested.</b><span>In the lab.</span></li><li class="ok"><b>Tested.</b><span>Again, in our own businesses.</span></li><li class="ok"><b>Trusted.</b><span>By the customer.</span></li></ol>
-      <div class="sg-say"><p id="log" role="status">Now it can leave the lab.</p><button class="sg-link" id="again" type="button">Run it again</button></div>
-      <div class="sg-p" id="pslot" aria-hidden="true"></div>
-    </div>
-  </div>
-  <p class="law rv" id="law">If it don&rsquo;t work, <b>it don&rsquo;t leave the lab.</b></p>
-</section>
-
-<section class="sig" id="signal">
-  <div class="wrap rv"><h2>Follow the signal. <span>Automate the noise.</span></h2><p>The signal is what grows your business. The noise is the busywork around it. We get the noise off your plate.</p></div>
-</section>
-
 <section class="sec week" id="week">
   <div class="wrap two">
     <div class="rv">
@@ -331,6 +312,32 @@ d.className+=' intro';window.endIntro=function(){if(!/intro/.test(d.className))r
       <div class="ans" id="ans" aria-live="polite"><p>Then that is where we start. We sit with whoever does the typing, find where the same thing goes in more than once, and fix that first.</p><a href="/texacuna/lets-talk-about-it?from=eating-your-time&about=1" id="talk-it" class="btn" data-cta="eating-your-time">Let&rsquo;s talk about it</a></div>
     </div>
   </div>
+</section>
+
+<section class="lab" id="lab">
+  <div class="wrap lab-head rv">
+    <div><h2 class="labq">What does <span><svg class="labw" role="img" aria-label="lab" viewBox="7.4 -77 174.2 81"><path fill="#FF9A3D" d="M9.4 0V-75H18.8V0ZM64.1 1.1Q54 1.1 47.4 0Q40.8 -1 37.6 -4.6Q34.4 -8.2 34.4 -15.7Q34.4 -23.3 37.4 -26.9Q40.4 -30.5 46.9 -31.6Q53.5 -32.7 64.1 -32.7Q72.7 -32.7 78.5 -32.3Q84.3 -31.9 88.9 -30.9Q88.8 -37.4 88 -41.1Q87.2 -44.9 85.1 -46.7Q82.9 -48.5 78.8 -49Q74.7 -49.5 67.8 -49.5Q60 -49.5 55.6 -49.2Q51.2 -48.8 49.2 -47.9Q47.2 -47.1 46.7 -45.4Q46.1 -43.8 46.1 -41.1H36.8Q36.8 -46.4 38.2 -49.6Q39.6 -52.8 43.1 -54.5Q46.6 -56.2 52.6 -56.7Q58.6 -57.3 67.8 -57.3Q77.7 -57.3 83.7 -56.1Q89.7 -54.8 92.9 -51.5Q96 -48.2 97.1 -42.3Q98.2 -36.4 98.2 -27.1V0H88.9V-3.9Q87.2 -2.1 84.3 -1Q81.3 0 76.5 0.6Q71.6 1.1 64.1 1.1ZM64.1 -6.5Q72.4 -6.5 77.4 -6.7Q82.4 -6.9 84.8 -7.8Q87.3 -8.7 88.1 -10.6Q88.9 -12.6 88.9 -16.1V-24.8L64.1 -25Q57.5 -25.1 53.4 -24.9Q49.4 -24.6 47.3 -23.7Q45.2 -22.8 44.5 -20.9Q43.8 -18.9 43.8 -15.7Q43.8 -12.5 44.5 -10.6Q45.2 -8.8 47.3 -7.9Q49.4 -7 53.4 -6.8Q57.5 -6.5 64.1 -6.5ZM145.2 1.1Q136.1 1.1 129.9 -0.3Q123.7 -1.7 120.1 -6.4V0H110.7V-75H120.1V-49.9Q123.7 -54.6 129.9 -56Q136.1 -57.3 145.2 -57.3Q154.6 -57.3 161.2 -56.3Q167.8 -55.4 171.8 -52.4Q175.9 -49.5 177.7 -43.8Q179.6 -38 179.6 -28.4Q179.6 -18.6 177.7 -12.6Q175.9 -6.7 171.8 -3.8Q167.8 -0.8 161.2 0.1Q154.6 1.1 145.2 1.1ZM170.2 -28.4Q170.2 -35.4 169.5 -39.6Q168.8 -43.8 166.4 -45.9Q164 -48 159 -48.8Q153.9 -49.5 145.2 -49.5Q137.2 -49.5 132.3 -48.8Q127.3 -48 124.7 -45.9Q122.1 -43.8 121.1 -39.6Q120.1 -35.4 120.1 -28.4Q120.1 -21.2 121.1 -16.8Q122.1 -12.5 124.7 -10.3Q127.3 -8.2 132.3 -7.4Q137.2 -6.7 145.2 -6.7Q153.9 -6.7 159 -7.4Q164 -8.2 166.4 -10.3Q168.8 -12.5 169.5 -16.8Q170.2 -21.2 170.2 -28.4Z"/></svg> mean?</span></h2></div>
+    <div class="eggbox"><p class="lead"><strong>Put simply, a lab is where you test things until they work.</strong> We find the biggest problem in our own businesses, build the fix, and make sure it works for us first. <button type="button" class="egg" id="egg-btn" aria-expanded="false" aria-controls="egg-note">Then we bring it to other businesses.</button></p>
+      <div class="egg-note hud" id="egg-note" role="note" hidden>
+        <button type="button" class="egg-x" aria-label="Close note">&#10005;</button>
+        <p>Whatever is slowing you down, we probably hit it first. We built these fixes for our own problems, in our own businesses.</p>
+        <p>But if it works for us, we&rsquo;re comfortable sharing it with you. It&rsquo;s tested, and our own businesses are the testimony.</p>
+        <p class="egg-go"><a href="/texacuna/lets-talk-about-it?from=note" class="btn" data-cta="note">We might have the same problem <span aria-hidden="true">&rarr;</span></a></p>
+        <p class="egg-sign">That&rsquo;s what TexAcuna Labs is for.</p>
+      </div></div>
+  </div>
+  <div class="sg-test" id="test"><canvas id="proof" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <ol class="sg-steps" id="steps"><li class="ok"><b>Tested.</b><span>In the lab.</span></li><li class="ok"><b>Tested.</b><span>Again, in our own businesses.</span></li><li class="ok"><b>Trusted.</b><span>By the customer.</span></li></ol>
+      <div class="sg-say"><p id="log" role="status">Now it can leave the lab.</p><button class="sg-link" id="again" type="button">Run it again</button></div>
+      <div class="sg-p" id="pslot" aria-hidden="true"></div>
+    </div>
+  </div>
+  <p class="law rv" id="law">If it don&rsquo;t work, <b>it don&rsquo;t leave the lab.</b></p>
+</section>
+
+<section class="sig" id="signal">
+  <div class="wrap rv"><h2>Follow the signal. <span>Automate the noise.</span></h2><p>The signal is what grows your business. The noise is the busywork around it. We get the noise off your plate.</p></div>
 </section>
 
 <section class="sec" id="work">
@@ -389,19 +396,20 @@ d.className+=' intro';window.endIntro=function(){if(!/intro/.test(d.className))r
   <div class="wrap two">
     <div class="rv">
       <h2 id="talk-h">Let&rsquo;s talk about your business.</h2>
-      <p class="lead" id="talk-p">Where does it hurt right now? The report that never quite matches. The receipt nobody can find. Write it down the way you would say it out loud.</p>
+      <p class="lead" id="talk-p">Where does it hurt right now? The report that never quite matches. The receipt nobody can find. Tell us about it.</p>
       <div class="next hud"><h3>What happens after you send this</h3><p id="talk-n">A person reads it and gets back to you. The first step is a visit to your office.</p></div>
+      <p class="have">Here for Ezra? <a href="/texacuna/ezra/book-a-demo" data-cta="ezra-demo-by-form">Book a demo</a></p>
     </div>
     <form class="form hud rv" id="demo-form" action="https://formspree.io/f/meajpeko" method="POST">
-      <input type="hidden" name="_subject" id="f-subj" value="TexAcuna Labs: new request from acunargv.com"><input type="hidden" name="page" value="Bottom of the TexAcuna page">
+      <input type="hidden" name="_subject" value="TexAcuna Labs: new request from acunargv.com"><input type="hidden" name="page" value="Bottom of the TexAcuna page">
       <input type="text" name="_gotcha" style="display:none" tabindex="-1" aria-hidden="true">
-      <div class="row2"><div><label for="f-name">Your name</label><input id="f-name" type="text" name="name" required autocomplete="name"></div><div><label for="f-company">Company</label><input id="f-company" type="text" name="company" required autocomplete="organization"></div></div>
-      <div class="row2"><div><label for="f-phone">Phone</label><input id="f-phone" type="tel" name="phone" autocomplete="tel"></div><div><label for="f-email">Email</label><input id="f-email" type="email" name="email" required autocomplete="email"></div></div>
-      <div class="row2"><div><label for="f-product">What do you need?</label><select id="f-product" name="product" required><option value="" disabled selected>Choose one</option><option value="AI consulting">Help with AI in my business</option><option value="Ezra application">Early access to Ezra</option><option value="Not sure yet">Not sure yet</option></select></div>
-      <div><label for="f-size">How many people?</label><select id="f-size" name="size"><option value="" disabled selected>Choose one</option><option>Just me</option><option>2 to 5 people</option><option>6 to 15 people</option><option>More than 15</option></select></div></div>
-      <div class="only"><label for="f-now">What do you use today to keep track of clients?</label><input id="f-now" type="text" name="uses_today"></div>
-      <label for="f-msg" id="msg-l">What is eating your time?</label><textarea id="f-msg" name="message" rows="3"></textarea>
-      <button type="submit" class="btn" id="send">Send it</button>
+    <fieldset class="fld"><legend>What is eating your time?</legend><div class="tap"><label><input type="radio" name="eating_your_time" value="Typing the same thing twice">Typing the same thing twice</label><label><input type="radio" name="eating_your_time" value="One person knows how it all works">One person knows how it all works</label><label><input type="radio" name="eating_your_time" value="Follow-ups get missed">Follow-ups get missed</label><label><input type="radio" name="eating_your_time" value="I don&#39;t know where to start">I don&rsquo;t know where to start</label><label><input type="radio" name="eating_your_time" value="Something else">Something else</label></div></fieldset>
+    <div class="row2"><div><label for="f-name">Your name</label><input id="f-name" type="text" name="name" required autocomplete="name"></div><div><label for="f-company">Company <small>(optional)</small></label><input id="f-company" type="text" name="company" autocomplete="organization"></div></div>
+    <p class="reach fld" id="reach">Phone or email. One is enough.</p>
+    <div class="row2"><div><label for="f-phone">Phone</label><input id="f-phone" type="tel" name="phone" autocomplete="tel" aria-describedby="reach"></div><div><label for="f-email">Email</label><input id="f-email" type="email" name="email" autocomplete="email" aria-describedby="reach"></div></div>
+    <div class="fld"><label for="f-msg">Anything you want to add? <small>(optional)</small></label><textarea id="f-msg" name="message" rows="2"></textarea></div>
+    <button type="submit" class="btn" id="send">Send it</button>
+    <p class="form-next">A person reads it and gets back to you. The first step is a visit to your office.</p>
       <p class="form-consent">Sending this shares the details typed above with the Edinburg office. What you type is never sold and never used for advertising. <a href="/privacy">Privacy</a>.</p>
       <p class="form-status" role="status" aria-live="polite"></p>
     </form>
@@ -623,31 +631,29 @@ if('IntersectionObserver' in window)new IntersectionObserver(function(es,o){if(e
     new IntersectionObserver(function(es,o){if(es[0].isIntersecting){o.disconnect();load(bb);}},{rootMargin:'90% 0px'}).observe($('#bp'));}
   /* the note behind the last line of the lab section */
   var egg=$('#egg-btn'),note=$('#egg-note');
-  function setEgg(o){note.hidden=!o;egg.setAttribute('aria-expanded',o?'true':'false');if(o)egg.classList.add('seen');}
+  function setEgg(o){note.hidden=!o;egg.setAttribute('aria-expanded',o?'true':'false');if(!o)return;egg.classList.add('seen');if(window.gtag)gtag('event','note_open');
+    /* on a phone its button landed under the bottom bar: bring the whole note into view */
+    var r=note.getBoundingClientRect(),low=innerHeight-(getComputedStyle(bar).display==='none'?0:bar.offsetHeight)-12,by=Math.min(r.bottom-low,r.top-nav.offsetHeight-12);if(by>0)scrollBy({top:by,behavior:reduce?'auto':'smooth'});}
   egg.addEventListener('click',function(e){e.stopPropagation();setEgg(note.hidden);});
   $('.egg-x',note).addEventListener('click',function(){setEgg(false);egg.focus();});
   note.addEventListener('click',function(e){e.stopPropagation();});
   document.addEventListener('click',function(){if(!note.hidden)setEgg(false);});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!note.hidden){setEgg(false);egg.focus();}});
   /* what is eating your time */
-  var ans=$('#ans'),pick=$('#opts button').textContent.trim();
-  $$('#opts button').forEach(function(b){b.addEventListener('click',function(){$$('#opts button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});pick=b.textContent.trim();$('#talk-it').href='/texacuna/lets-talk-about-it?from=eating-your-time&about='+($$('#opts button').indexOf(b)+1);if(window.TXO)TXO.think();type($('p',ans),b.getAttribute('data-a'));});});
+  var ans=$('#ans');
+  $$('#opts button').forEach(function(b){b.addEventListener('click',function(){$$('#opts button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});if(window.gtag)gtag('event','pick_problem',{problem:b.textContent.trim()});$('#talk-it').href='/texacuna/lets-talk-about-it?from=eating-your-time&about='+($$('#opts button').indexOf(b)+1);if(window.TXO)TXO.think();type($('p',ans),b.getAttribute('data-a'));});});
   /* count which button sent them. Goes nowhere if the visitor turned measuring off */
   $$('[data-cta]').forEach(function(a){a.addEventListener('click',function(){if(window.gtag)gtag('event','cta_click',{button:a.textContent.trim(),pressed_at:a.getAttribute('data-cta')});});});
-  /* links that fill the form */
-  var sel=$('#f-product'),msg=$('#f-msg');
-  $$('[data-prefill]').forEach(function(a){a.addEventListener('click',function(){sel.value={ai:'AI consulting',ezra:'Ezra application'}[a.getAttribute('data-prefill')]||'';mode();if(a.hasAttribute('data-note')&&pick&&!msg.value)msg.value=pick+'. ';});});
-  /* the same form is the Ezra application */
-  var form=$('#demo-form'),H={h:$('#talk-h'),p:$('#talk-p'),n:$('#talk-n'),l:$('#msg-l'),s:$('#send')},base={};
-  Object.keys(H).forEach(function(k){base[k]=H[k].textContent;});
-  var app={h:'Get early access to Ezra.',p:'Our own staff works in Ezra today. Now we are opening it to other businesses, a few at a time. Tell us about yours and what you would want Ezra to fix first.',n:'A person reads every request, and we will be in touch. Sending it does not sign you up for anything.',l:'What would you want Ezra to fix first?',s:'Request early access'};
-  function mode(){var a=sel.value==='Ezra application',w=a?app:base;form.classList.toggle('apply',a);Object.keys(H).forEach(function(k){H[k].textContent=w[k];});$('#f-now').disabled=!a;$('#f-subj').value=a?'TexAcuna Labs: Ezra application from acunargv.com':'TexAcuna Labs: new request from acunargv.com';}
-  sel.addEventListener('change',mode);mode();
   /* form */
-  var status=$('.form-status',form),btn=$('button[type=submit]',form),FAIL='Something broke on this end. Give it a minute and try again.';
+  var form=$('#demo-form'),FORM='bottom of the TexAcuna page',status=$('.form-status',form),btn=$('button[type=submit]',form),FAIL='Something broke on this end. Give it a minute and try again, or call (956) 381-0055.';
+  /* one way to reach them is enough. says what is missing, or nothing */
+  function missing(){var p=$('#f-phone'),m=$('#f-email'),n=p.value.replace(/\D/g,'').length;if(m.value.trim()||n>=10)return '';p.focus();return n?'That phone number looks short. Check it, or add an email.':'Add a phone number or an email so we can reach you.';}
+  /* count when somebody starts. Never what they typed */
+  var begun=false;function start(){if(begun)return;begun=true;if(window.gtag)gtag('event','lead_form_start',{form:FORM});}
+  form.addEventListener('input',start);form.addEventListener('change',start);
   form.addEventListener('submit',function(e){
-    e.preventDefault();status.textContent='';btn.disabled=true;
-    fetch(form.action,{method:'POST',body:new FormData(form),headers:{'Accept':'application/json'}}).then(function(r){if(r&&r.ok){var ap=sel.value==='Ezra application';if(window.gtag)gtag('event','generate_lead',{form:'bottom of the TexAcuna page'});if(window.fbq)fbq('track','Lead',{content_name:'bottom of the TexAcuna page'});form.reset();mode();status.textContent=ap?'Your request is in. We will be in touch.':'Got it. A person will be in touch.';}else{status.textContent=FAIL;}}).catch(function(){status.textContent=FAIL;}).then(function(){btn.disabled=false;});
+    e.preventDefault();var miss=missing();status.textContent=miss;if(miss)return;btn.disabled=true;
+    fetch(form.action,{method:'POST',body:new FormData(form),headers:{'Accept':'application/json'}}).then(function(r){if(r&&r.ok){if(window.gtag)gtag('event','generate_lead',{form:'bottom of the TexAcuna page'});if(window.fbq)fbq('track','Lead',{content_name:'bottom of the TexAcuna page'});form.reset();begun=false;status.textContent='Got it. A person will read it and get back to you.';}else{status.textContent=FAIL;}}).catch(function(){status.textContent=FAIL;}).then(function(){btn.disabled=false;});
   });
 })();
 </script>

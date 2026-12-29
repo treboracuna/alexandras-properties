@@ -242,7 +242,15 @@ p{text-wrap:pretty;}
 .lp .top{display:flex;align-items:center;gap:34px;margin-bottom:26px;}.lp .slot{flex:none;width:clamp(120px,12vw,16rem);margin:0 0 0 10px;}
 .lp h1{font-size:clamp(2.4rem,4.2vw,4rem);text-wrap:balance;}
 .lp .back{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-weight:600;}.lp .next{margin-top:34px;}
-.done{display:none;padding:20px 4px;}.done h2{font-size:clamp(1.9rem,3vw,2.8rem);}.done p{margin:16px 0 26px;font-size:1.12rem;}.sent .row2,.sent .fld,.sent .btn[type=submit],.sent .form-consent,.sent .form-status{display:none;}.sent .done{display:block;}.sent .done .btn{width:auto;}
+/* the short form: tap what hurts, a name, and one way to reach them */
+.form fieldset{border:0;margin:0 0 24px;padding:0;min-width:0;}.form legend{font-weight:700;font-size:1.12rem;padding:0;margin-bottom:12px;}
+.form .tap{display:grid;gap:8px;}.form .tap label{position:relative;display:flex;align-items:center;margin:0;min-height:50px;padding:10px 16px 10px 46px;border:1px solid var(--line);background:rgba(40,61,111,.3);font-weight:600;font-size:1rem;cursor:pointer;transition:border-color .2s,background .2s;}
+.form .tap input{position:absolute;opacity:0;width:1px;height:1px;min-height:0;margin:0;padding:0;left:16px;}
+.form .tap label::before{content:'';position:absolute;left:16px;top:50%;width:16px;height:16px;margin-top:-8px;border:2px solid var(--gold);border-radius:50%;transition:background .2s,box-shadow .2s;}
+.form .tap label:hover{border-color:var(--gold);}.form .tap label:has(input:checked){border-color:var(--gold);background:var(--hi);}.form .tap label:has(input:checked)::before{background:var(--glow);box-shadow:inset 0 0 0 3px var(--shadow);}.form .tap label:has(input:focus-visible){outline:2px solid var(--gold);outline-offset:2px;}
+.form .reach{font-weight:600;margin:0 0 12px;}.form small{font-size:.92rem;font-weight:500;color:var(--soft);}.form textarea{min-height:84px;}.form-next{display:none;margin-top:14px;color:var(--soft);}
+@media(max-width:640px){.form-next{display:block;}.form input:not([type=hidden]):not([type=radio]){margin-bottom:16px;}}
+.done{display:none;padding:20px 4px;}.done h2{font-size:clamp(1.9rem,3vw,2.8rem);}.done p{margin:16px 0 26px;font-size:1.12rem;}.sent .row2,.sent .fld,.sent .btn[type=submit],.sent .form-consent,.sent .form-next,.sent .form-status{display:none;}.sent .done{display:block;}.sent .done .btn{width:auto;}
 .nav .bk{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-weight:600;}.nav .bk:hover{color:var(--gold);}
 @media(max-width:1000px){.lp .two{gap:44px;}}
 @media(max-width:640px){.lp{padding:calc(var(--nav) + 22px) 0 60px;}.lp .top{gap:18px;margin-bottom:16px;}.lp .slot{width:92px;margin-left:4px;}.lp h1{font-size:clamp(2rem,9.4vw,2.8rem);}.lp .next{display:none;}.lp .say{font-size:.95rem;}}
@@ -278,18 +286,19 @@ fbq("track","PageView");
   <div>
     <div class="top"><span class="slot sg-mk" aria-hidden="true"><img src="/images/texacuna/signal-mark.svg" alt="" width="94" height="94"></span><div class="say"><span id="hello">Tell me about your business.</span></div></div>
     <h1>Let&rsquo;s talk about your business.</h1>
-    <p class="lead">Where does it hurt right now? The report that never quite matches. The receipt nobody can find. Tell us about it.</p><p class="lead" id="picked" style="margin-top:12px"></p>
+    <p class="lead">Where does it hurt right now? The report that never quite matches. The receipt nobody can find. Tell us about it.</p>
     <div class="next hud"><h3>What happens after you send this</h3><p>A person reads it and gets back to you. The first step is a visit to your office.</p></div>
   </div>
   <form class="form hud" id="lead" action="https://formspree.io/f/meajpeko" method="POST">
     <input type="hidden" name="_subject" value="TexAcuna Labs: Let's talk about your business"><input type="hidden" name="page" value="/texacuna/lets-talk-about-your-business"><input type="hidden" name="pressed_at" id="f-from" value="direct">
     <input type="text" name="_gotcha" style="display:none" tabindex="-1" aria-hidden="true">
-    <div class="row2"><div><label for="f-name">Your name</label><input id="f-name" type="text" name="name" required autocomplete="name"></div><div><label for="f-company">Company</label><input id="f-company" type="text" name="company" required autocomplete="organization"></div></div>
-    <div class="row2"><div><label for="f-phone">Phone</label><input id="f-phone" type="tel" name="phone" autocomplete="tel"></div><div><label for="f-email">Email</label><input id="f-email" type="email" name="email" required autocomplete="email"></div></div>
-    <div class="fld"><label for="f-size">How many people work there?</label><select id="f-size" name="size"><option value="" disabled selected>Choose one</option><option>Just me</option><option>2 to 5 people</option><option>6 to 15 people</option><option>More than 15</option></select></div>
-    
-    <div class="fld"><label for="f-msg">What is eating your time?</label><textarea id="f-msg" name="message" rows="4"></textarea></div>
+    <fieldset class="fld"><legend>What is eating your time?</legend><div class="tap"><label><input type="radio" name="eating_your_time" value="Typing the same thing twice">Typing the same thing twice</label><label><input type="radio" name="eating_your_time" value="One person knows how it all works">One person knows how it all works</label><label><input type="radio" name="eating_your_time" value="Follow-ups get missed">Follow-ups get missed</label><label><input type="radio" name="eating_your_time" value="I don&#39;t know where to start">I don&rsquo;t know where to start</label><label><input type="radio" name="eating_your_time" value="Something else">Something else</label></div></fieldset>
+    <div class="row2"><div><label for="f-name">Your name</label><input id="f-name" type="text" name="name" required autocomplete="name"></div><div><label for="f-company">Company <small>(optional)</small></label><input id="f-company" type="text" name="company" autocomplete="organization"></div></div>
+    <p class="reach fld" id="reach">Phone or email. One is enough.</p>
+    <div class="row2"><div><label for="f-phone">Phone</label><input id="f-phone" type="tel" name="phone" autocomplete="tel" aria-describedby="reach"></div><div><label for="f-email">Email</label><input id="f-email" type="email" name="email" autocomplete="email" aria-describedby="reach"></div></div>
+    <div class="fld"><label for="f-msg">Anything you want to add? <small>(optional)</small></label><textarea id="f-msg" name="message" rows="2"></textarea></div>
     <button type="submit" class="btn" id="send">Send it</button>
+    <p class="form-next">A person reads it and gets back to you. The first step is a visit to your office.</p>
     <p class="form-consent">Sending this shares the details typed above with the Edinburg office. What you type is never sold and never used for advertising. <a href="/privacy">Privacy</a>.</p>
     <p class="form-status" role="status" aria-live="polite"></p>
     <div class="done"><h2 tabindex="-1">Got it.</h2><p>A person will read it and get back to you. The first step is a visit to your office.</p><a class="btn" href="/texacuna">Back to the lab</a></div>
@@ -327,16 +336,21 @@ fbq("track","PageView");
 <div class="legal">TexAcuna Labs is Texacuna Labs LLC. Ezra and Pegasus are its products. Neither one is for sale yet.</div>
 <script>
 (function(){
-  var $=function(s){return document.querySelector(s);},reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,q=new URLSearchParams(location.search);
+  var $=function(s){return document.querySelector(s);},$$=function(s){return [].slice.call(document.querySelectorAll(s));},reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,q=new URLSearchParams(location.search);
   addEventListener('scroll',function(){$('#nav').classList.toggle('on',scrollY>20);},{passive:true});
   function type(el,t){if(reduce){el.textContent=t;return;}var i=0;el.textContent='';var k=setInterval(function(){i+=2;el.textContent=t.slice(0,i);if(i>=t.length)clearInterval(k);},28);}
   type($('#hello'),"Tell me about your business.");
-  var form=$('#lead'),msg=$('#f-msg'),from=(q.get('from')||'direct').replace(/[^a-z-]/g,'').slice(0,40),P=['Typing the same thing twice','One person knows how it all works','Follow-ups get missed','I don\u2019t know where to start'],pick=P[(+q.get('about')||0)-1];
+  var form=$('#lead'),from=(q.get('from')||'direct').replace(/[^a-z-]/g,'').slice(0,40),pick=$$('.tap input')[(+q.get('about')||0)-1],FORM="Let's talk about your business";
   $('#f-from').value=from;
-  if(pick&&false){msg.value=pick+'. ';$('#picked').textContent='You said: '+pick+'.';}
+  if(pick)pick.checked=true;
   var status=$('.form-status'),btn=$('#send'),FAIL='Something broke on this end. Give it a minute and try again, or call (956) 381-0055.';
+  /* one way to reach them is enough. says what is missing, or nothing */
+  function missing(){var p=$('#f-phone'),m=$('#f-email'),n=p.value.replace(/\D/g,'').length;if(m.value.trim()||n>=10)return '';p.focus();return n?'That phone number looks short. Check it, or add an email.':'Add a phone number or an email so we can reach you.';}
+  /* count when somebody starts. Never what they typed */
+  var begun=false;function start(){if(begun)return;begun=true;if(window.gtag)gtag('event','lead_form_start',{form:FORM});}
+  form.addEventListener('input',start);form.addEventListener('change',start);
   form.addEventListener('submit',function(e){
-    e.preventDefault();status.textContent='';btn.disabled=true;
+    e.preventDefault();var miss=missing();status.textContent=miss;if(miss)return;btn.disabled=true;
     fetch(form.action,{method:'POST',body:new FormData(form),headers:{'Accept':'application/json'}}).then(function(r){
       if(!(r&&r.ok)){status.textContent=FAIL;return;}
       if(window.gtag)gtag('event','generate_lead',{form:"Let's talk about your business",pressed_at:from});if(window.fbq)fbq('track','Lead',{content_name:"Let's talk about your business"});

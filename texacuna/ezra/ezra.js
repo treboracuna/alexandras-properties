@@ -68,7 +68,10 @@ const menu=$('.menu');if(menu){addEventListener('click',e=>{if(!menu.contains(e.
 /* the demo form */
 const f=$('#lead');
 if(f){const btn=$('.btn',f),err=$('.err',f),FAIL='That did not go through. Give it a minute and try again, or call (956) 381-0055.';
- f.addEventListener('submit',e=>{e.preventDefault();err.textContent='';btn.disabled=true;
+ let begun=false;f.addEventListener('input',()=>{if(begun)return;begun=true;if(window.gtag)gtag('event','lead_form_start',{form:'Ezra demo'})});
+ f.addEventListener('submit',e=>{e.preventDefault();err.textContent='';
+  const p=$('#f-phone'),n=p.value.replace(/\D/g,'').length;if(!$('#f-email').value.trim()&&n<10){err.textContent=n?'That phone number looks short. Check it, or add an email.':'Add a phone number or an email so we can reach you.';p.focus();return}
+  btn.disabled=true;
   fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}}).then(r=>{if(!r.ok){err.textContent=FAIL;return}
    if(window.gtag)gtag('event','generate_lead',{form:'Ezra demo'});if(window.fbq)fbq('track','Lead',{content_name:'Ezra demo'});
    f.classList.add('sent');$('.ok h2',f).focus()}).catch(()=>{err.textContent=FAIL}).then(()=>{btn.disabled=false})})}
