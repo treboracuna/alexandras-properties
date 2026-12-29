@@ -60,7 +60,7 @@ PRICE = f'''<section class="head"><h1>Three plans. Priced per login.</h1><p clas
 <div class="acts"><a class="btn" href="{B}/book-a-demo">Book a demo</a></div></section>
 <section class="sec" style="padding-top:0"><div class="rows"><div class="row"><h3>What counts as a login?</h3><p>One person who signs in. You only pay for the people who use it.</p></div><div class="row"><h3>When can I start?</h3><p>We are opening Ezra to other agencies a few at a time. Book a demo and we&rsquo;ll talk about when. No money is taken today.</p></div></div></section>'''
 
-DEMO = f'''<section class="demo"><div><h1>See Ezra on your own kind of book.</h1><p class="lead">Tell us a little about your agency. A person reads it and walks you through Ezra. No payment, no pressure.</p><p class="lead">Already use Ezra? <a class="txt" style="min-height:0" href="{SIGN}">Sign in</a></p></div>
+DEMO = f'''<section class="demo"><div><h1>See Ezra on your own kind of book.</h1><p class="lead">Tell us a little about your agency. A person reads it, gets back to you within one business day and walks you through Ezra. No payment, no pressure.</p><p class="lead">Already use Ezra? <a class="txt" style="min-height:0" href="{SIGN}">Sign in</a></p></div>
 <form id="lead" action="https://formspree.io/f/meajpeko" method="POST"><input type="hidden" name="_subject" value="Ezra: Book a demo"><input type="hidden" name="page" value="{B}/book-a-demo"><input type="text" name="_gotcha" style="display:none" tabindex="-1" aria-hidden="true" autocomplete="off">
 <div class="r2"><div><label for="f-name">Your name</label><input id="f-name" type="text" name="name" required autocomplete="name"></div><div><label for="f-company">Agency name</label><input id="f-company" type="text" name="company" required autocomplete="organization"></div></div>
 <p id="reach" style="margin:6px 0 12px">Phone or email. One is enough.</p>
@@ -68,7 +68,7 @@ DEMO = f'''<section class="demo"><div><h1>See Ezra on your own kind of book.</h1
 <label for="f-size">People in the office</label><select id="f-size" name="size"><option value="" disabled selected>Choose one</option><option>Just me</option><option>2 to 5</option><option>6 to 10</option><option>11 to 25</option><option>More than 25</option></select>
 <label for="f-lines">What you mostly write</label><select id="f-lines" name="main_lines"><option value="" disabled selected>Choose one</option><option>Mostly Medicare</option><option>Mostly ACA</option><option>Medicare and ACA</option><option>Life and other lines</option></select>
 <button type="submit" class="btn">Book a demo</button><p class="err" role="status" aria-live="polite"></p><p class="small">Sending this shares the details typed above with the Edinburg office. What you type is never sold and never used for advertising. <a href="/privacy">Privacy</a></p>
-<div class="ok"><h2 tabindex="-1">We got it.</h2><p class="lead" style="margin:18px 0 24px">A person will read it and get in touch with you.</p><a class="btn" href="{B}">Back to Ezra</a></div></form></section>'''
+<div class="ok"><h2 tabindex="-1">We got it.</h2><p class="lead" style="margin:18px 0 24px">A person will read it and get in touch with you within one business day.</p><a class="btn" href="{B}">Back to Ezra</a></div></form></section>'''
 
 PAGES = {
  '': ('Ezra | CRM and commissions for insurance agencies', 'Every client remembered. Ezra is the CRM and commissions system built inside a working insurance agency, for insurance agencies.', HOME),
